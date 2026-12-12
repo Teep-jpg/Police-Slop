@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://blytewhbmmaau"
+path="res://.godot/imported/footstep_concrete_000.ogg-f19a56676471649eb16c91aead8a2daa.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/footstep_concrete_000.ogg"
+dest_files=["res://.godot/imported/footstep_concrete_000.ogg-f19a56676471649eb16c91aead8a2daa.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

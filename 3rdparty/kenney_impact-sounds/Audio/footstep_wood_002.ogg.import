@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cikn2kjcco4is"
+path="res://.godot/imported/footstep_wood_002.ogg-d6f7eb70204b3d9fbe470a6eec40bbda.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/footstep_wood_002.ogg"
+dest_files=["res://.godot/imported/footstep_wood_002.ogg-d6f7eb70204b3d9fbe470a6eec40bbda.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

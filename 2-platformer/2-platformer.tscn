@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://bqqgyqafm7xwp"]
+
+[ext_resource type="Script" uid="uid://djpme521r3cxe" path="res://Police Slop/2-platformer/scripts/game.gd" id="1_8dpd2"]
+[ext_resource type="Environment" uid="uid://bqnqgflivjvue" path="res://Police Slop/2-platformer/environment-platformer.tres" id="2_aylti"]
+[ext_resource type="Script" uid="uid://b601m6n6yoyc5" path="res://Police Slop/shared/scripts/environment.gd" id="3_dhfnq"]
+[ext_resource type="PackedScene" uid="uid://cnymdajj1vsqm" path="res://Police Slop/2-platformer/scenes/environment/platform.tscn" id="4_euqf7"]
+[ext_resource type="PackedScene" uid="uid://rjh4ifidqrfp" path="res://Police Slop/2-platformer/scenes/environment/platform_medium.tscn" id="5_a22w0"]
+[ext_resource type="PackedScene" uid="uid://b6g36b3kly73n" path="res://Police Slop/2-platformer/scenes/falling_platform.tscn" id="6_mdtsy"]
+[ext_resource type="PackedScene" uid="uid://uqr4hswv6d2g" path="res://Police Slop/2-platformer/scenes/environment/platform_grass_large_round.tscn" id="7_nvw6s"]
+[ext_resource type="PackedScene" uid="uid://c7ptvysnews7f" path="res://Police Slop/2-platformer/scenes/flag.tscn" id="8_iyv5e"]
+[ext_resource type="PackedScene" uid="uid://dfpisimsgf5ce" path="res://Police Slop/2-platformer/scenes/coin.tscn" id="9_22y5t"]
+[ext_resource type="PackedScene" uid="uid://dy017k58p20sk" path="res://Police Slop/2-platformer/scenes/environment/cloud.tscn" id="10_28pkf"]
+[ext_resource type="PackedScene" uid="uid://85ldumyetgou" path="res://Police Slop/2-platformer/scenes/environment/brick.tscn" id="11_mdu21"]
+[ext_resource type="PackedScene" uid="uid://bn4e0mg67la8u" path="res://Police Slop/shared/scenes/ui_connection.tscn" id="12_sntrr"]
+[ext_resource type="Texture2D" uid="uid://cd7oyc56ehkx1" path="res://Police Slop/3rdparty/kenney_platformer/sprites/coin.png" id="14_dhfnq"]
+[ext_resource type="Script" uid="uid://bap462su1xjtx" path="res://Police Slop/2-platformer/scripts/ui_platformer.gd" id="14_iyv5e"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="15_euqf7"]
+[ext_resource type="PackedScene" uid="uid://lo4grnhs0652" path="res://Police Slop/2-platformer/scenes/player.tscn" id="16_aylti"]
+[ext_resource type="PackedScene" uid="uid://bl6bvqkyd6ska" path="res://Police Slop/shared/scenes/ui_tooltip.tscn" id="16_ivx0k"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_iyv5e"]
+property_count = 1
+properties/0/path = NodePath(".:net_winner")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+
+[sub_resource type="LabelSettings" id="LabelSettings_a22w0"]
+font = ExtResource("15_euqf7")
+font_size = 60
+shadow_color = Color(0, 0, 0, 0.376471)
+shadow_offset = Vector2(2, 2)
+
+[node name="Platformer" type="Node3D" unique_id=1767035573]
+
+[node name="Game" type="Node3D" parent="." unique_id=38975199]
+script = ExtResource("1_8dpd2")
+
+[node name="PlayerSpawner" type="FusionSpawner" parent="Game" unique_id=992219881]
+spawn_path = NodePath("SpawnRoot")
+spawnable_scenes = Array[PackedScene]([ExtResource("16_aylti")])
+
+[node name="SpawnRoot" type="Node3D" parent="Game/PlayerSpawner" unique_id=1990318644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.700618, 1.7704428, 4.090654)
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="Game" unique_id=369239250]
+owner_mode = 3
+replication_config = SubResource("FusionReplicationConfig_iyv5e")
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="GameOverTimer" type="Timer" parent="Game" unique_id=1920342805]
+wait_time = 3.0
+one_shot = true
+
+[node name="UIPlatformer" type="Control" parent="." unique_id=783107121 node_paths=PackedStringArray("coins_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+script = ExtResource("14_iyv5e")
+coins_label = NodePath("CoinsPanel/Coins")
+
+[node name="CoinsPanel" type="Control" parent="UIPlatformer" unique_id=952046249]
+anchors_preset = 0
+offset_right = 399.0
+offset_bottom = 180.0
+
+[node name="Icon" type="TextureRect" parent="UIPlatformer/CoinsPanel" unique_id=676727018]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 41.0
+offset_right = 445.99997
+offset_bottom = 440.99997
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("14_dhfnq")
+
+[node name="x" type="Label" parent="UIPlatformer/CoinsPanel" unique_id=133674871]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 48.0
+offset_right = 176.0
+offset_bottom = 118.0
+text = "×"
+label_settings = SubResource("LabelSettings_a22w0")
+
+[node name="Coins" type="Label" parent="UIPlatformer/CoinsPanel" unique_id=933883013]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 48.0
+offset_right = 401.0
+offset_bottom = 118.0
+text = "0"
+label_settings = SubResource("LabelSettings_a22w0")
+
+[node name="WinLabel" type="RichTextLabel" parent="UIPlatformer" unique_id=1375499196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("15_euqf7")
+theme_override_font_sizes/normal_font_size = 60
+text = "Winner is Player3233!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tooltip" parent="UIPlatformer" unique_id=85495529 instance=ExtResource("16_ivx0k")]
+layout_mode = 1
+offset_left = -204.5
+offset_right = 204.5
+
+[node name="UIConnection" parent="." unique_id=762947353 node_paths=PackedStringArray("hud") instance=ExtResource("12_sntrr")]
+game_mode = "Platformer"
+hud = NodePath("../UIPlatformer")
+
+[node name="LogoOverlayTexture" parent="UIConnection/Menu/Logo/LogoTexture" parent_id_path=PackedInt32Array(762947353, 310626229, 1557772548) index="0" unique_id=1108877101]
+modulate = Color(0.72156864, 0.38039216, 1, 1)
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=2091795933 node_paths=PackedStringArray("sun")]
+environment = ExtResource("2_aylti")
+script = ExtResource("3_dhfnq")
+sun = NodePath("../Sun")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2019963057]
+transform = Transform3D(-0.42261794, -0.6942719, 0.58256376, 0, 0.64278793, 0.7660442, -0.9063079, 0.32374403, -0.27165374, 0, 0, 0)
+shadow_enabled = true
+shadow_opacity = 0.75
+
+[node name="World" type="Node3D" parent="." unique_id=23224305]
+
+[node name="platform" parent="World" unique_id=2011998950 instance=ExtResource("4_euqf7")]
+transform = Transform3D(0.993085, 0, -0.117399, 0, 1, 0, 0.117399, 0, 0.993085, 0, 0, 0)
+
+[node name="platform4" parent="World" unique_id=1224761422 instance=ExtResource("4_euqf7")]
+transform = Transform3D(0.993085, 0, -0.117399, 0, 1, 0, 0.117399, 0, 0.993085, -15, 0, 4)
+
+[node name="platform5" parent="World" unique_id=72114300 instance=ExtResource("4_euqf7")]
+transform = Transform3D(0.993085, 0, -0.117399, 0, 1, 0, 0.117399, 0, 0.993085, -21.925076, 0.3466103, -2.6836262)
+
+[node name="platform6" parent="World" unique_id=363162753 instance=ExtResource("4_euqf7")]
+transform = Transform3D(0.9779442, 0, 0.20886743, 0, 1, 0, -0.20886743, 0, 0.9779442, -22.07586, 1.5132568, -4.765484)
+
+[node name="platform2" parent="World" unique_id=1120050520 instance=ExtResource("4_euqf7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -3)
+
+[node name="platform3" parent="World" unique_id=1411455124 instance=ExtResource("4_euqf7")]
+transform = Transform3D(0.966237, 0, -0.257656, 0, 1, 0, 0.257656, 0, 0.966237, -3, 3, -5)
+
+[node name="platform-medium" parent="World" unique_id=2008974635 instance=ExtResource("5_a22w0")]
+transform = Transform3D(0.996134, 0, 0.0878512, 0, 1, 0, -0.0878512, 0, 0.996134, -3, 0, 0)
+
+[node name="platform-medium2" parent="World" unique_id=2008321379 instance=ExtResource("5_a22w0")]
+transform = Transform3D(0.995121, 0, 0.0986598, 0, 1, 0, -0.0986598, 0, 0.995121, -5, 0, 4)
+
+[node name="platform-medium4" parent="World" unique_id=848562869 instance=ExtResource("5_a22w0")]
+transform = Transform3D(0.929796, 0, -0.368076, 0, 1, 0, 0.368076, 0, 0.929796, -14.9422, 0.991941, 0.128304)
+
+[node name="platform-medium3" parent="World" unique_id=1627437102 instance=ExtResource("5_a22w0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -6)
+
+[node name="platform-falling" parent="World" unique_id=132922244 instance=ExtResource("6_mdtsy")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, -9, 0.419294, 4)
+
+[node name="platform-falling2" parent="World" unique_id=131379247 instance=ExtResource("6_mdtsy")]
+transform = Transform3D(0.994522, 0, -0.104528, 0, 1, 0, 0.104528, 0, 0.994522, -12, -0.315063, 4)
+
+[node name="platform-falling3" parent="World" unique_id=329847208 instance=ExtResource("6_mdtsy")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -11.7527, 1.8303, -2.30579)
+
+[node name="platform-grass-large-round" parent="World" unique_id=994770089 instance=ExtResource("7_nvw6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -2)
+
+[node name="platform-grass-large-round3" parent="World" unique_id=1510678078 instance=ExtResource("7_nvw6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.700618, -0.71166384, 4.090654)
+
+[node name="platform-grass-large-round2" parent="World" unique_id=794523138 instance=ExtResource("7_nvw6s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.31048, 1, 2.8319645)
+
+[node name="Flag" parent="World" unique_id=987602911 instance=ExtResource("8_iyv5e")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 3.48077, -6)
+
+[node name="coin" parent="World" unique_id=513171624 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.635, 0)
+
+[node name="coin10" parent="World" unique_id=342399857 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.635, 4)
+
+[node name="coin2" parent="World" unique_id=399602210 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0437, 1.97005, -0.33003)
+
+[node name="coin3" parent="World" unique_id=572492745 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0437, 1.97005, -1.33003)
+
+[node name="coin5" parent="World" unique_id=1866564883 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.7731, 2.54941, -2.28223)
+
+[node name="coin6" parent="World" unique_id=299520527 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8111, 1.6888, 0.328574)
+
+[node name="coin7" parent="World" unique_id=176877024 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8111, 2.6888, 0.328574)
+
+[node name="coin8" parent="World" unique_id=2063991053 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9647, 0.801836, 3.99354)
+
+[node name="coin9" parent="World" unique_id=1749023389 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -6)
+
+[node name="coin4" parent="World" unique_id=1020212566 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0437, 1.97005, -2.33003)
+
+[node name="coin11" parent="World" unique_id=1213149755 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7093306, 5.3392777, -2.0042212)
+
+[node name="coin12" parent="World" unique_id=1634647638 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.979, 1.7754431, 2.8622048)
+
+[node name="coin13" parent="World" unique_id=1714908053 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.11739, 2.56071, -4.7569985)
+
+[node name="coin14" parent="World" unique_id=1584839747 instance=ExtResource("9_22y5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.11739, 3.320589, -4.7569985)
+
+[node name="cube8" parent="World" unique_id=487903619 instance=ExtResource("10_28pkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5495, 1.10741, -2.666)
+
+[node name="cube9" parent="World" unique_id=530685053 instance=ExtResource("10_28pkf")]
+transform = Transform3D(1.27593, -0.401864, 0.422933, 0.471408, 1.30937, -0.178025, -0.343721, 0.304009, 1.32582, 3.33538, 1.37146, -4.1932)
+
+[node name="cube10" parent="World" unique_id=1895782966 instance=ExtResource("10_28pkf")]
+transform = Transform3D(1.32811, 0.370441, 0.259369, -0.293866, 1.3186, -0.37854, -0.34372, 0.30401, 1.32582, -10.5752, 2.03819, -7.93707)
+
+[node name="cube11" parent="World" unique_id=1859987546 instance=ExtResource("10_28pkf")]
+transform = Transform3D(0.476646, 0.924607, 0.941422, -0.929853, 0.945559, -0.457882, -0.93624, -0.468385, 0.934042, -9.467535, 2.0381904, 11.509415)
+
+[node name="cube12" parent="World" unique_id=1140868708 instance=ExtResource("10_28pkf")]
+transform = Transform3D(-1.02876, -0.695523, 0.652886, -0.929853, 0.945557, -0.457881, -0.213027, -0.768461, -1.15432, -9.201835, 2.7950804, 13.743215)
+
+[node name="cube13" parent="World" unique_id=1951548478 instance=ExtResource("10_28pkf")]
+transform = Transform3D(1.56209, -1.37982, 1.71508, 1.97375, 1.80907, -0.342241, -0.974547, 1.4522, 2.05595, -14.3045, 2.03819, -8.24191)
+
+[node name="cube14" parent="World" unique_id=740590663 instance=ExtResource("10_28pkf")]
+transform = Transform3D(1.56209, -1.37982, 1.71508, 1.97375, 1.80907, -0.342241, -0.974547, 1.4522, 2.05595, -14.152035, 2.0381904, 10.065234)
+
+[node name="brick" parent="World" unique_id=465226526 instance=ExtResource("11_mdu21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.119135, 1.9857206, -0.08861771)
+
+[node name="brick2" parent="World" unique_id=852918286 instance=ExtResource("11_mdu21")]
+transform = Transform3D(0.8552648, 0, -0.5181912, 0, 1, 0, 0.5181912, 0, 0.8552648, -6.7635055, 3.2150104, -2.0195704)
+
+[node name="brick3" parent="World" unique_id=152327010 instance=ExtResource("11_mdu21")]
+transform = Transform3D(0.93908226, 0, 0.34369248, 0, 1, 0, -0.34369248, 0, 0.93908226, -19.034018, 3.215011, 2.869449)
+
+[node name="SceneCamera" type="Camera3D" parent="." unique_id=2088565973]
+transform = Transform3D(0.91477644, -0.14803886, 0.375857, 2.8676254e-08, 0.9304305, 0.36646876, -0.40396047, -0.33523697, 0.85113573, -0.85912514, 5.917286, 12.338797)
+fov = 40.0
+
+[connection signal="timeout" from="Game/GameOverTimer" to="Game" method="_on_game_over_timer_timeout"]
+
+[editable path="UIConnection"]
+[editable path="UIConnection/Menu/Logo"]

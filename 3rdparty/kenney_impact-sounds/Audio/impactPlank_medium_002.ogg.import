@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bmd8r310rfjvt"
+path="res://.godot/imported/impactPlank_medium_002.ogg-9ac141b3c5001c6e18dc01590cf3624b.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/impactPlank_medium_002.ogg"
+dest_files=["res://.godot/imported/impactPlank_medium_002.ogg-9ac141b3c5001c6e18dc01590cf3624b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

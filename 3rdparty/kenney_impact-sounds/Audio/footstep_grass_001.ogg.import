@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://x5ckdg6qlqlb"
+path="res://.godot/imported/footstep_grass_001.ogg-1e2392b2220b80d400da616f05cc1f9a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/footstep_grass_001.ogg"
+dest_files=["res://.godot/imported/footstep_grass_001.ogg-1e2392b2220b80d400da616f05cc1f9a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

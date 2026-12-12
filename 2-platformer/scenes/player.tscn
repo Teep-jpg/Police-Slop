@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://lo4grnhs0652"]
+
+[ext_resource type="Script" uid="uid://br1k30d32naot" path="res://Police Slop/2-platformer/scripts/player.gd" id="1_vp6e1"]
+[ext_resource type="AudioStream" uid="uid://dw2m5fxhfjykq" path="res://Police Slop/3rdparty/kenney_platformer/sounds/jump.ogg" id="2_pe17h"]
+[ext_resource type="AudioStream" uid="uid://xnxidwkp46un" path="res://Police Slop/3rdparty/kenney_platformer/sounds/land.ogg" id="3_dq2wt"]
+[ext_resource type="PackedScene" uid="uid://c0e27836xgmhi" path="res://Police Slop/2-platformer/scenes/character.tscn" id="4_6biga"]
+[ext_resource type="Texture2D" uid="uid://8ggihh27mlrr" path="res://Police Slop/3rdparty/kenney_platformer/sprites/blob_shadow.png" id="5_61icf"]
+[ext_resource type="ArrayMesh" uid="uid://deu06eho4c74" path="res://Police Slop/3rdparty/kenney_platformer/meshes/dust.res" id="6_4s5ay"]
+[ext_resource type="AudioStream" uid="uid://cydjn1ct3hps2" path="res://Police Slop/3rdparty/kenney_platformer/sounds/walking.ogg" id="7_dq2wt"]
+[ext_resource type="Script" uid="uid://bf2sk3tdnvga4" path="res://Police Slop/shared/scripts/utilities/audio_effect.gd" id="8_kosv8"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="9_dq2wt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gdq8c"]
+radius = 0.3
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7stj"]
+diffuse_mode = 2
+specular_mode = 2
+metallic_specular = 0.0
+backlight = Color(0, 0.521569, 0.709804, 1)
+billboard_keep_scale = true
+grow_amount = 1.882
+proximity_fade_distance = 0.25
+
+[sub_resource type="Curve" id="Curve_xh1e2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.249284, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_f46kd"]
+curve = SubResource("Curve_xh1e2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3rerk"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0.1, 0)
+scale_min = 0.75
+scale_curve = SubResource("CurveTexture_f46kd")
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_3rfka"]
+property_count = 5
+properties/0/path = NodePath(":net_is_grounded")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 1
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+properties/1/path = NodePath(":net_coins")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/1/interpolate = 0
+properties/1/element_type = 0
+properties/1/element_class_name = ""
+properties/2/path = NodePath(":net_land_count")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/2/interpolate = 1
+properties/2/element_type = 0
+properties/2/element_class_name = ""
+properties/3/path = NodePath(":net_jump_count")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
+properties/3/interpolate = 0
+properties/3/element_type = 0
+properties/3/element_class_name = ""
+properties/4/path = NodePath(":net_nickname")
+properties/4/max_array_capacity = 0
+properties/4/interface_tag = ""
+properties/4/interpolate = 0
+properties/4/element_type = 0
+properties/4/element_class_name = ""
+
+[node name="PlatformerPlayer" type="CharacterBody3D" unique_id=1936173296 node_paths=PackedStringArray("camera", "camera_pivot") groups=["Players"]]
+script = ExtResource("1_vp6e1")
+move_speed = 4.2
+camera = NodePath("CameraPivot/Camera")
+camera_pivot = NodePath("CameraPivot")
+look_sensitivity = 0.3
+jump_sound = ExtResource("2_pe17h")
+land_sound = ExtResource("3_dq2wt")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1161383813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("CapsuleShape3D_gdq8c")
+
+[node name="Character" parent="." unique_id=1055837320 instance=ExtResource("4_6biga")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Shadow" type="Decal" parent="." unique_id=12547052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+size = Vector3(1, 2, 1)
+texture_albedo = ExtResource("5_61icf")
+modulate = Color(1, 1, 1, 0.705882)
+normal_fade = 0.5
+
+[node name="ParticlesTrail" type="GPUParticles3D" parent="." unique_id=335107807]
+physics_interpolation_mode = 2
+material_override = SubResource("StandardMaterial3D_q7stj")
+cast_shadow = 0
+amount = 60
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_3rerk")
+draw_pass_1 = ExtResource("6_4s5ay")
+
+[node name="SoundFootsteps" type="AudioStreamPlayer" parent="." unique_id=813641430]
+stream = ExtResource("7_dq2wt")
+volume_db = -5.0
+pitch_scale = 1.25
+autoplay = true
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=780488680]
+owner_mode = 1
+replication_config = SubResource("FusionReplicationConfig_3rfka")
+root_replication_mode = 1
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=2052550263]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, 0.5, 0)
+top_level = true
+
+[node name="Camera" type="Camera3D" parent="CameraPivot" unique_id=118014550]
+transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, -2.9802322e-08, 6.000001)
+fov = 40.0
+
+[node name="AudioEffect" type="Node3D" parent="." unique_id=79180565]
+script = ExtResource("8_kosv8")
+bus = &"SoundEffects"
+metadata/_custom_type_script = "uid://bf2sk3tdnvga4"
+
+[node name="NicknameLabel" type="Label3D" parent="." unique_id=1130849326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4345721, 0)
+pixel_size = 0.003
+billboard = 1
+text = "Player Nickname"
+font = ExtResource("9_dq2wt")
+font_size = 60
+
+[editable path="Character"]

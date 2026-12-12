@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dmv33ipudscrj"
+path="res://.godot/imported/impactBell_heavy_001.ogg-4c12067d93ee6444c95414c013360529.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/impactBell_heavy_001.ogg"
+dest_files=["res://.godot/imported/impactBell_heavy_001.ogg-4c12067d93ee6444c95414c013360529.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

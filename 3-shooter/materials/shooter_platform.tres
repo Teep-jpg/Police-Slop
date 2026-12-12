@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpcolmhtx722j"]
+
+[ext_resource type="Texture2D" uid="uid://dqv73vmnjoe6b" path="res://Police Slop/3rdparty/kenney_prototype-textures/PNG/Green/texture_02.png" id="1_a"]
+
+[resource]
+albedo_texture = ExtResource("1_a")
+uv1_triplanar = true

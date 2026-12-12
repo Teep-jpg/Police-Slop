@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://oqfhfp1a80qd"]
+
+[ext_resource type="PackedScene" uid="uid://g2w2608bc2dy" path="res://Police Slop/3rdparty/kenney_fps/models/cloud.glb" id="1_2mo3p"]
+[ext_resource type="Script" uid="uid://dlh7g3g207i7c" path="res://Police Slop/2-platformer/scripts/cloud.gd" id="2_rmotl"]
+
+[node name="cube2" unique_id=1546496671 instance=ExtResource("1_2mo3p")]
+script = ExtResource("2_rmotl")
+
+[node name="cube" parent="." index="0" unique_id=999314373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)

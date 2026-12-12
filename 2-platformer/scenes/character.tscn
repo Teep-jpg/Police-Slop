@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c0e27836xgmhi"]
+
+[ext_resource type="PackedScene" uid="uid://xy8rvnjp22n5" path="res://Police Slop/3rdparty/kenney_platformer/models/character.glb" id="1_vn7w5"]
+
+[node name="character" unique_id=427418119 instance=ExtResource("1_vn7w5")]
+
+[node name="leg-left" parent="character/root" parent_id_path=PackedInt32Array(1643955639) index="0" unique_id=1668505134]
+transform = Transform3D(0.96592593, 0, 0.2588191, 0, 1, 0, -0.2588191, 0, 0.96592593, 0.125, 0.17625, -0.02375)
+
+[node name="leg-right" parent="character/root" parent_id_path=PackedInt32Array(1643955639) index="1" unique_id=1143524540]
+transform = Transform3D(0.96592593, 0, -0.2588191, 0, 1, 0, 0.2588191, 0, 0.96592593, -0.125, 0.17625, -0.023750002)
+
+[node name="torso" parent="character/root" parent_id_path=PackedInt32Array(1643955639) index="2" unique_id=499870214]
+transform = Transform3D(1, 0, 0, 0, 0.996194, 0.08715568, 0, -0.08715568, 0.996194, -1.80478e-15, 0.17625, -0.02375)
+
+[node name="arm-left" parent="character/root/torso" index="0" unique_id=274014394]
+transform = Transform3D(0.70710695, 0.70710695, 0, -0.70710695, 0.70710695, 0, 0, 0, 1, 0.3, 0.175, 0)
+
+[node name="arm-right" parent="character/root/torso" index="1" unique_id=1992496139]
+transform = Transform3D(0.70710695, -0.70710695, 0, 0.70710695, 0.70710695, 0, 0, 0, 1, -0.3, 0.1195, 0)
+
+[node name="antenna" parent="character/root/torso" index="2" unique_id=114674391]
+transform = Transform3D(1, 0, 0, 0, 0.999999, 0, 0, 0, 0.999999, 0, 0.6, 0)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=2094411885]
+deterministic = true
+playback_default_blend_time = 0.2

@@ -1,0 +1,339 @@
+[gd_scene format=3 uid="uid://vtgrfuk754xo"]
+
+[ext_resource type="Script" uid="uid://c4a33quh6xprg" path="res://Police Slop/1-third_person_character/scripts/game.gd" id="1_quqbd"]
+[ext_resource type="Material" uid="uid://cjw4j7v4yxfej" path="res://Police Slop/shared/materials/prototype_light.tres" id="2_6psrh"]
+[ext_resource type="Material" uid="uid://cj5wa6t2yv2vs" path="res://Police Slop/shared/materials/prototype_blue.tres" id="4_d2f2b"]
+[ext_resource type="Environment" uid="uid://c6uj5cvkpxd50" path="res://Police Slop/1-third_person_character/environment-third_person_character.tres" id="4_igg76"]
+[ext_resource type="PackedScene" uid="uid://bn4e0mg67la8u" path="res://Police Slop/shared/scenes/ui_connection.tscn" id="5_tih3u"]
+[ext_resource type="PackedScene" uid="uid://bl6bvqkyd6ska" path="res://Police Slop/shared/scenes/ui_tooltip.tscn" id="5_tsptt"]
+[ext_resource type="PackedScene" uid="uid://bjoeq7phj2f0j" path="res://Police Slop/1-third_person_character/scenes/player.tscn" id="6_fbw6w"]
+[ext_resource type="PackedScene" uid="uid://bx1ffpfuxs70d" path="res://Police Slop/1-third_person_character/scenes/box.tscn" id="7_box"]
+[ext_resource type="PackedScene" uid="uid://d0fe524vdi8xl" path="res://Police Slop/1-third_person_character/scenes/wall.tscn" id="8_wall"]
+[ext_resource type="PackedScene" uid="uid://b7jd2pv0qghya" path="res://Police Slop/1-third_person_character/scenes/stairs.tscn" id="9_stairs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2yj2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.047058824, 0.32941177, 0.7490196, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tsptt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02745098, 0.26666668, 0.62352943, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d2f2b"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.4117647, 0.8784314, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2f2b"]
+albedo_color = Color(0.44000003, 0.4766667, 0.55, 1)
+
+[node name="ThirdPersonCharacter" type="Node3D" unique_id=449485325]
+
+[node name="Game" type="Node3D" parent="." unique_id=929947319]
+script = ExtResource("1_quqbd")
+
+[node name="PlayerSpawner" type="FusionSpawner" parent="Game" unique_id=1228093757]
+spawn_path = NodePath("Spawn")
+spawnable_scenes = Array[PackedScene]([ExtResource("6_fbw6w")])
+
+[node name="Spawn" type="Node3D" parent="Game/PlayerSpawner" unique_id=1040756602]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.178607, 9.536743e-07, 9.25816)
+
+[node name="UIThirdPersonCharacter" type="Control" parent="." unique_id=1563327929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tooltip" parent="UIThirdPersonCharacter" unique_id=85495529 instance=ExtResource("5_tsptt")]
+layout_mode = 1
+offset_left = -204.5
+offset_right = 204.5
+
+[node name="Label" parent="UIThirdPersonCharacter/Tooltip" index="0" unique_id=503471811]
+text = "Use WSAD to move and the mouse to look around"
+
+[node name="UIConnection" parent="." unique_id=762947353 node_paths=PackedStringArray("hud") instance=ExtResource("5_tih3u")]
+game_mode = "ThirdPersonCharacter"
+hud = NodePath("../UIThirdPersonCharacter")
+
+[node name="LogoOverlayTexture" parent="UIConnection/Menu/Logo/LogoTexture" parent_id_path=PackedInt32Array(762947353, 310626229, 1557772548) index="0" unique_id=1108877101]
+modulate = Color(0.38039216, 0.627451, 1, 1)
+
+[node name="Header" parent="UIConnection/Menu/Panel" parent_id_path=PackedInt32Array(762947353, 1574855107) index="0" unique_id=1215294442]
+color = Color(0.047058824, 0.32941177, 0.7490196, 1)
+
+[node name="Label" parent="UIConnection/Menu/Panel/Header" index="0" unique_id=1648217404]
+theme_override_font_sizes/font_size = 30
+text = "THIRD PERSON CHARACTER"
+
+[node name="ConnectButton" parent="UIConnection/Menu/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(762947353, 147429035) index="5" unique_id=213586488]
+theme_override_styles/normal = SubResource("StyleBoxFlat_t2yj2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tsptt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_d2f2b")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=999052302]
+environment = ExtResource("4_igg76")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=678647485]
+transform = Transform3D(-0.42261794, -0.6942719, 0.58256376, 0, 0.64278793, 0.7660442, -0.9063079, 0.32374403, -0.27165374, 0, 0, 0)
+light_color = Color(1, 0.96833336, 0.9, 1)
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_opacity = 0.75
+
+[node name="World" type="Node3D" parent="." unique_id=8375853]
+
+[node name="GroundBlue" type="CSGBox3D" parent="World" unique_id=2055144575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(25, 1, 25)
+material = ExtResource("4_d2f2b")
+
+[node name="GroundEndless" type="CSGBox3D" parent="World" unique_id=726107804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.501, 0)
+use_collision = true
+size = Vector3(200, 1, 200)
+material = SubResource("StandardMaterial3D_d2f2b")
+
+[node name="Level" type="Node3D" parent="World" unique_id=1022703524]
+
+[node name="Tier1Floor" parent="World/Level" unique_id=509852017 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(10, 1, 8)
+
+[node name="Shape" type="CSGPolygon3D" parent="World/Level/Tier1Floor" unique_id=1790909754]
+transform = Transform3D(1, -8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -8.742278e-08, 7.642742e-15, -1, -5.4, -0.3, 1)
+operation = 2
+use_collision = true
+polygon = PackedVector2Array(0, -1, 0, 0, 0.4, 0, 0.4, -0.2, 0.8, -0.2, 0.8, -0.4, 1.2, -0.4, 1.2, -0.6, 1.6, -0.6, 1.6, -0.8, 2, -0.8, 2, -1)
+depth = 2.0
+material = ExtResource("2_6psrh")
+
+[node name="Tier1Floor2" parent="World/Level" unique_id=1517460933 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.5, 9)
+size = Vector3(2, 1, 2)
+
+[node name="Tier2Floor" parent="World/Level" unique_id=654186364 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.5, -2)
+size = Vector3(7.5, 1, 4)
+
+[node name="Tier3Floor" parent="World/Level" unique_id=361534198 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3)
+size = Vector3(4, 1, 2)
+
+[node name="WallBack" parent="World/Level" unique_id=1222227371 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -6)
+size = Vector3(10, 4.5, 4)
+
+[node name="WallBack" parent="World/Level/WallBack" unique_id=1220416658 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+operation = 2
+size = Vector3(9.5, 4, 3.5)
+
+[node name="WallBack2" parent="World/Level/WallBack" unique_id=1233422622 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+operation = 2
+size = Vector3(10, 2, 1.5)
+
+[node name="WallBack3" parent="World/Level/WallBack" unique_id=1976393805 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.25, -0.75)
+operation = 2
+size = Vector3(3, 2, 2.5)
+
+[node name="WallBack2" parent="World/Level" unique_id=1595576037 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 3.75, -7.75)
+size = Vector3(3.5, 1.5, 0.5)
+
+[node name="WallLeft" parent="World/Level" unique_id=1761547403 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 1.5, -2)
+size = Vector3(3.5, 3, 12)
+
+[node name="WallLeft" parent="World/Level/WallLeft" unique_id=939512920 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -2)
+operation = 2
+size = Vector3(3, 2.5, 7.5)
+
+[node name="WallLeft2" parent="World/Level/WallLeft" unique_id=1874724771 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 3.75)
+operation = 2
+size = Vector3(3.5, 2.5, 3.5)
+
+[node name="WallLeft3" parent="World/Level/WallLeft" unique_id=3850922 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 4)
+operation = 2
+size = Vector3(2.5, 2.5, 4)
+
+[node name="WallLeft4" parent="World/Level/WallLeft" unique_id=1549198614 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2)
+operation = 2
+size = Vector3(2.5, 2, 2)
+
+[node name="WallLeft5" parent="World/Level/WallLeft" unique_id=1021732249 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -5)
+visible = false
+operation = 2
+size = Vector3(2.5, 2, 2)
+
+[node name="WallLeft6" parent="World/Level/WallLeft" unique_id=1489315074 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, -4)
+operation = 2
+size = Vector3(0.5, 2, 1.5)
+
+[node name="Pole" type="CSGCylinder3D" parent="World/Level" unique_id=572152200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2182617, -6)
+material_override = ExtResource("2_6psrh")
+use_collision = true
+radius = 0.14501953
+height = 3.4365234
+sides = 16
+
+[node name="Entry" parent="World/Level" unique_id=850734970 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1.5, -6)
+size = Vector3(2.5, 3, 4)
+
+[node name="Entry" parent="World/Level/Entry" unique_id=264037956 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+operation = 2
+size = Vector3(2.5, 2.5, 3)
+
+[node name="Entry2" parent="World/Level/Entry" unique_id=1938554433 instance=ExtResource("8_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.25, 0)
+operation = 2
+size = Vector3(2, 2.5, 4)
+
+[node name="StairsFront1" parent="World/Level" unique_id=1553824094 instance=ExtResource("9_stairs")]
+transform = Transform3D(-8.742278e-08, 0, -1, 0, 1, 0, 1, 0, -8.742278e-08, 2, 0, 5)
+
+[node name="StairsFront3" parent="World/Level" unique_id=351452901 instance=ExtResource("9_stairs")]
+transform = Transform3D(-8.742278e-08, 0, -1, 0, 1, 0, 1, 0, -8.742278e-08, -8.500001, 0, 10.999999)
+
+[node name="StairsFront4" parent="World/Level" unique_id=631071286 instance=ExtResource("9_stairs")]
+transform = Transform3D(-1, 0, 1.3113416e-07, 0, 1, 0, -1.3113416e-07, 0, -1, -10.500001, 0, 8.999999)
+
+[node name="StairsFront5" parent="World/Level" unique_id=625560153 instance=ExtResource("9_stairs")]
+transform = Transform3D(1.7484555e-07, 0, 1, 0, 1, 0, -1, 0, 1.7484555e-07, -8.500001, 0, 6.999999)
+
+[node name="StairsFront6" parent="World/Level" unique_id=1699154185 instance=ExtResource("9_stairs")]
+transform = Transform3D(0.99999994, 0, -1.3411045e-07, 0, 1, 0, 1.3411045e-07, 0, 0.99999994, -6.500001, 0, 8.999999)
+
+[node name="StairsFront2" parent="World/Level" unique_id=1394278640 instance=ExtResource("9_stairs")]
+transform = Transform3D(-8.742278e-08, 0, -1, 0, 1, 0, 1, 0, -8.742278e-08, 4, 0, 5)
+
+[node name="StairsToTier2" parent="World/Level" unique_id=1760984222 instance=ExtResource("9_stairs")]
+transform = Transform3D(1.1920929e-07, 0, -1, 0, 1, 0, 1, 0, 1.1920929e-07, 0, 1, 1)
+
+[node name="StairsLeftToTier2" parent="World/Level" unique_id=584646676 instance=ExtResource("9_stairs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1, -3)
+
+[node name="StairsToTier3" parent="World/Level" unique_id=1301570384 instance=ExtResource("9_stairs")]
+transform = Transform3D(8.742278e-08, 0, -1, 0, 1, 0, 1, 0, 8.742278e-08, 0, 2, -1)
+
+[node name="StairsToTier4" parent="World/Level" unique_id=921218610 instance=ExtResource("9_stairs")]
+transform = Transform3D(-1, 0, -4.371139e-08, 0, 1, 0, 4.371139e-08, 0, -1, -6.0000005, 3, -5.9999995)
+
+[node name="StairsSideLeft" parent="World/Level" unique_id=798930852 instance=ExtResource("9_stairs")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.4, 0, 2)
+
+[node name="BoxLarge" parent="World/Level" unique_id=189598664 instance=ExtResource("7_box")]
+transform = Transform3D(0.9576719, 0, 0.287862, 0, 1, 0, -0.287862, 0, 0.9576719, 6.5110207, 1.5, 10.106695)
+size = Vector3(5.5, 3, 3)
+
+[node name="BoxLarge" parent="World/Level/BoxLarge" unique_id=1288790020 instance=ExtResource("7_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+operation = 2
+size = Vector3(5.5, 2.5, 2)
+
+[node name="BoxMedium1" parent="World/Level" unique_id=238905906 instance=ExtResource("7_box")]
+transform = Transform3D(0.80410594, 0, -0.594486, 0, 1, 0, 0.594486, 0, 0.80410594, 10.291949, 1.0000005, -10.168337)
+size = Vector3(2.5, 2, 2.5)
+
+[node name="BoxMedium2" parent="World/Level" unique_id=1093778951 instance=ExtResource("7_box")]
+transform = Transform3D(0.9990414, 0, 0.04377632, 0, 1, 0, -0.04377632, 0, 0.9990414, 9, 1, -1)
+size = Vector3(2, 2, 2)
+
+[node name="BoxMedium3" parent="World/Level" unique_id=214322166 instance=ExtResource("7_box")]
+transform = Transform3D(0.9692352, 0, 0.24613637, 0, 1, 0, -0.24613637, 0, 0.9692352, 9, 3, -1)
+size = Vector3(1.5, 2, 1.5)
+
+[node name="BoxSmall1" parent="World/Level" unique_id=1426838657 instance=ExtResource("7_box")]
+transform = Transform3D(0.9443706, 0, 0.32888314, 0, 1, 0, -0.32888314, 0, 0.9443706, -11.231105, 0.5, 5.9439936)
+
+[node name="BoxSmall5" parent="World/Level" unique_id=1094716034 instance=ExtResource("7_box")]
+transform = Transform3D(0.9822905, 0, -0.18736416, 0, 1, 0, 0.18736416, 0, 0.9822905, -11.860513, 0.5, -5.438655)
+
+[node name="BoxSmall2" parent="World/Level" unique_id=446385189 instance=ExtResource("7_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 2.5, -3.5)
+
+[node name="BoxSmall10" parent="World/Level" unique_id=418142895 instance=ExtResource("7_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.690155, 0.5, -7.1691756)
+
+[node name="BoxSmall6" parent="World/Level" unique_id=289326864 instance=ExtResource("7_box")]
+transform = Transform3D(0.9647322, 0, -0.26323327, 0, 1, 0, 0.26323327, 0, 0.9647322, -7.3138003, 3.5, 3)
+
+[node name="BoxSmall7" parent="World/Level" unique_id=1577642403 instance=ExtResource("7_box")]
+transform = Transform3D(0.9990498, 0, 0.043584526, 0, 1, 0, -0.043584526, 0, 0.9990498, -6.384069, 3.2500002, 3.2860327)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="BoxSmall8" parent="World/Level" unique_id=783479932 instance=ExtResource("7_box")]
+transform = Transform3D(0.84341025, 0, 0.5372702, 0, 1, 0, -0.5372702, 0, 0.84341025, -4.344082, 4.75, -7.3129516)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="BoxSmall9" parent="World/Level" unique_id=928420150 instance=ExtResource("7_box")]
+transform = Transform3D(0.9990498, 0, 0.043584496, 0, 1, 0, -0.043584496, 0, 0.9990498, 4.6079073, 4.75, -4.3306265)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="BoxSmall3" parent="World/Level" unique_id=1678112549 instance=ExtResource("7_box")]
+transform = Transform3D(0.9704265, 0, -0.24139687, 0, 1, 0, 0.24139687, 0, 0.9704265, 3.7570417, 1.5, -3.2521222)
+
+[node name="BoxSmall4" parent="World/Level" unique_id=1185343147 instance=ExtResource("7_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, -3.5)
+
+[node name="BoxTall" parent="World/Level" unique_id=1299188636 instance=ExtResource("7_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 2.75, -11.25)
+size = Vector3(1.5, 5.5, 1.5)
+
+[node name="BoxWide" parent="World/Level" unique_id=726663937 instance=ExtResource("7_box")]
+transform = Transform3D(0.9165094, 0, 0.40001315, 0, 1, 0, -0.40001315, 0, 0.9165094, 7.2264776, 0.7500005, 3.43889)
+size = Vector3(3, 1.5, 1.5)
+
+[node name="BoxWide3" parent="World/Level" unique_id=524980049 instance=ExtResource("7_box")]
+transform = Transform3D(0.99372697, 0, -0.111833155, 0, 1, 0, 0.111833155, 0, 0.99372697, 3.5175538, 0.7500005, -11.308783)
+size = Vector3(3, 1.5, 1.5)
+
+[node name="BoxWide2" parent="World/Level" unique_id=84717820 instance=ExtResource("7_box")]
+transform = Transform3D(0.38118333, 0, 0.92449945, 0, 1, 0, -0.92449945, 0, 0.38118333, -10.904536, 1.0000043, -3.1533647)
+size = Vector3(3, 2, 2)
+
+[node name="SceneCamera" type="Camera3D" parent="." unique_id=1354400480]
+transform = Transform3D(0.68850654, -0.2657742, 0.67477614, 7.0627095e-09, 0.93043035, 0.36646876, -0.7252302, -0.25231612, 0.64060736, 15.108054, 8.037891, 15.645867)
+fov = 40.0
+
+[editable path="UIThirdPersonCharacter/Tooltip"]
+[editable path="UIConnection"]
+[editable path="UIConnection/Menu/Logo"]

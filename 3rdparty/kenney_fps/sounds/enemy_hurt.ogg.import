@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cgnbyrnxj12ed"
+path="res://.godot/imported/enemy_hurt.ogg-b593a0ea3f72eeef9948c3ffc8ba9ec5.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_fps/sounds/enemy_hurt.ogg"
+dest_files=["res://.godot/imported/enemy_hurt.ogg-b593a0ea3f72eeef9948c3ffc8ba9ec5.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://dhxpdjjwy44iv"]
+
+[ext_resource type="Script" uid="uid://btbm5lavib8rn" path="res://Police Slop/shared/scripts/ui_menu.gd" id="1_ecwwl"]
+[ext_resource type="Texture2D" uid="uid://xt8jcv4upo8p" path="res://Police Slop/shared/graphics/Background.png" id="1_ouk20"]
+[ext_resource type="PackedScene" uid="uid://bvjpl31ok2psf" path="res://Police Slop/shared/scenes/ui_logo.tscn" id="3_l48gv"]
+[ext_resource type="Texture2D" uid="uid://dnweyl6chwq01" path="res://Police Slop/shared/graphics/ThirdPersonThumbnail.png" id="4_4hy44"]
+[ext_resource type="PackedScene" uid="uid://cpft8w32wfotk" path="res://Police Slop/shared/scenes/ui_menu_button.tscn" id="4_l48gv"]
+[ext_resource type="Texture2D" uid="uid://cviaxm30ufqic" path="res://Police Slop/shared/graphics/ShooterThumbnail.png" id="6_kk3ma"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="7_ecwwl"]
+[ext_resource type="PackedScene" uid="uid://ct3ktati3xg6x" path="res://Police Slop/shared/scenes/ui_audio_button.tscn" id="8_kk3ma"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.047058824, 0.32941177, 0.7490196, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecwwl"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02745098, 0.26666668, 0.62352943, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.4117647, 0.8784314, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7490196, 0.047058824, 0.07058824, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqepy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.62352943, 0.02745098, 0.047058824, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1wq0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8784314, 0.101960786, 0.12941177, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[node name="Menu" type="Control" unique_id=864821177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ecwwl")
+example_scenes = Array[String](["uid://vtgrfuk754xo", "uid://bqqgyqafm7xwp", "uid://dxvvlck8lej3f"])
+
+[node name="Background" type="TextureRect" parent="." unique_id=56103807]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -152.0
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ouk20")
+expand_mode = 2
+
+[node name="Logo" parent="." unique_id=310626229 instance=ExtResource("3_l48gv")]
+layout_mode = 1
+
+[node name="Buttons" type="HBoxContainer" parent="." unique_id=1211812489]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -647.0
+offset_top = -20.0
+offset_right = 647.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Example1Button" parent="Buttons" unique_id=1528065488 instance=ExtResource("4_l48gv")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_l48gv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ecwwl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kk3ma")
+
+[node name="TextureRect" parent="Buttons/Example1Button/ImageArea" parent_id_path=PackedInt32Array(1528065488, 1744676374) index="0" unique_id=243023539]
+texture = ExtResource("4_4hy44")
+
+[node name="Label" parent="Buttons/Example1Button" index="1" unique_id=2141865324]
+text = "THIRD PERSON CHARACTER"
+
+[node name="Example2Button" parent="Buttons" unique_id=13625309 instance=ExtResource("4_l48gv")]
+layout_mode = 2
+
+[node name="Example3Button" parent="Buttons" unique_id=1172470224 instance=ExtResource("4_l48gv")]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_nrnbx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iqepy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h1wq0")
+
+[node name="TextureRect" parent="Buttons/Example3Button/ImageArea" parent_id_path=PackedInt32Array(1172470224, 1744676374) index="0" unique_id=243023539]
+texture = ExtResource("6_kk3ma")
+
+[node name="Label" parent="Buttons/Example3Button" index="1" unique_id=2141865324]
+text = "SHOOTER"
+
+[node name="ColorRect" type="ColorRect" parent="Buttons/Example3Button" unique_id=1392115642]
+visible = false
+layout_mode = 0
+offset_left = -55.0
+offset_top = 101.0
+offset_right = 180.0
+offset_bottom = 139.0
+rotation = -0.6743688
+
+[node name="Label" type="Label" parent="Buttons/Example3Button/ColorRect" unique_id=1763178624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_ecwwl")
+theme_override_font_sizes/font_size = 24
+text = "Soon!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioButton" parent="." unique_id=523064504 instance=ExtResource("8_kk3ma")]
+layout_mode = 1
+offset_left = -120.0
+offset_top = 50.0
+offset_right = -60.0
+offset_bottom = 110.0
+
+[connection signal="pressed" from="Buttons/Example1Button" to="." method="_on_example_1_button_pressed"]
+[connection signal="pressed" from="Buttons/Example2Button" to="." method="_on_example_2_button_pressed"]
+[connection signal="pressed" from="Buttons/Example3Button" to="." method="_on_example_3_button_pressed"]
+
+[editable path="Buttons/Example1Button"]
+[editable path="Buttons/Example3Button"]

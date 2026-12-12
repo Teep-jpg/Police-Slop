@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ct3ktati3xg6x"]
+
+[ext_resource type="Texture2D" uid="uid://cand7k6hiwb2p" path="res://Police Slop/3rdparty/photon/SoundOnIcon.png" id="1_j61qm"]
+[ext_resource type="Script" uid="uid://bvbu4trlr7kj5" path="res://Police Slop/shared/scripts/ui_audio_button.gd" id="2_ic65j"]
+[ext_resource type="Texture2D" uid="uid://d2hl1ck5ttvin" path="res://Police Slop/3rdparty/photon/SoundOffIcon.png" id="3_ic65j"]
+
+[node name="AudioButton" type="TextureButton" unique_id=523064504]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -106.0
+offset_top = 43.0
+offset_right = -46.0
+offset_bottom = 103.0
+grow_horizontal = 0
+texture_normal = ExtResource("1_j61qm")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_ic65j")
+volume_on_icon = ExtResource("1_j61qm")
+volume_off_icon = ExtResource("3_ic65j")

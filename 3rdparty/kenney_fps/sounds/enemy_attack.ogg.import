@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://blxqudiclpq84"
+path="res://.godot/imported/enemy_attack.ogg-12a7c217d94b6ccdc0240f0dae06bb8f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_fps/sounds/enemy_attack.ogg"
+dest_files=["res://.godot/imported/enemy_attack.ogg-12a7c217d94b6ccdc0240f0dae06bb8f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://pxih4kta76ei"]
+
+[ext_resource type="PackedScene" uid="uid://cyjf7hsrcphts" path="res://Police Slop/3rdparty/universal_animation_library/UAL1.glb" id="1_0g4sx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g4sx"]
+albedo_color = Color(0.774, 0.80553335, 0.86, 1)
+metallic = 0.3
+metallic_specular = 0.0
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqiq2"]
+albedo_color = Color(0.013799987, 0.28151995, 0.46, 1)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dt623"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sntl7"]
+animation = &"Jump_Land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bx3gj"]
+animation = &"Jump_Start"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ee36c"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_te1ii"]
+xfade_time = 0.15
+break_loop_at_end = true
+advance_mode = 2
+advance_expression = "net_is_grounded || (is_near_ground() && is_moving() == false)"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_evuic"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uoh35"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0g4sx"]
+xfade_time = 0.15
+advance_mode = 2
+advance_expression = "net_is_grounded || (is_near_ground() && is_moving() == false && state_machine.get_current_play_position() > 0.3)"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0g4sx"]
+states/End/position = Vector2(883, 173)
+states/Jump/node = SubResource("AnimationNodeAnimation_dt623")
+states/Jump/position = Vector2(555, 250)
+states/Jump_Land/node = SubResource("AnimationNodeAnimation_sntl7")
+states/Jump_Land/position = Vector2(717, 173)
+states/Jump_Start/node = SubResource("AnimationNodeAnimation_bx3gj")
+states/Jump_Start/position = Vector2(378, 173)
+states/Start/position = Vector2(204, 173)
+transitions = ["Jump_Start", "Jump", SubResource("AnimationNodeStateMachineTransition_ee36c"), "Jump", "Jump_Land", SubResource("AnimationNodeStateMachineTransition_te1ii"), "Start", "Jump_Start", SubResource("AnimationNodeStateMachineTransition_evuic"), "Jump_Land", "End", SubResource("AnimationNodeStateMachineTransition_uoh35"), "Jump_Start", "Jump_Land", SubResource("AnimationNodeStateMachineTransition_0g4sx")]
+graph_offset = Vector2(-9, 7)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g4sx"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fqiq2"]
+animation = &"Jog_Fwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gdmsw"]
+animation = &"Jog_Bwd"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5jlgb"]
+animation = &"Jog_Right"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ycirl"]
+animation = &"Jog_Left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ugh6r"]
+animation = &"Jog_Fwd_L"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rklc6"]
+animation = &"Jog_Fwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2s1vs"]
+animation = &"Jog_Bwd_R"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_02mef"]
+animation = &"Jog_Bwd_L"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_gdmsw"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_0g4sx")
+blend_point_0/pos = Vector2(0, 0)
+blend_point_1/node = SubResource("AnimationNodeAnimation_fqiq2")
+blend_point_1/pos = Vector2(0, 1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_gdmsw")
+blend_point_2/pos = Vector2(0, -1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_5jlgb")
+blend_point_3/pos = Vector2(1, 0)
+blend_point_4/node = SubResource("AnimationNodeAnimation_ycirl")
+blend_point_4/pos = Vector2(-1, 0)
+blend_point_5/node = SubResource("AnimationNodeAnimation_ugh6r")
+blend_point_5/pos = Vector2(-0.7, 0.8)
+blend_point_6/node = SubResource("AnimationNodeAnimation_rklc6")
+blend_point_6/pos = Vector2(0.7, 0.8)
+blend_point_7/node = SubResource("AnimationNodeAnimation_2s1vs")
+blend_point_7/pos = Vector2(0.7, -0.8)
+blend_point_8/node = SubResource("AnimationNodeAnimation_02mef")
+blend_point_8/pos = Vector2(-0.7, -0.8)
+sync = true
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5jlgb"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fqiq2"]
+xfade_time = 0.15
+advance_mode = 2
+advance_expression = "net_is_grounded == false && is_near_ground() == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gdmsw"]
+xfade_time = 0.3
+advance_mode = 2
+advance_expression = "net_is_grounded"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ycirl"]
+states/End/position = Vector2(1004, 100)
+states/Jump/node = SubResource("AnimationNodeStateMachine_0g4sx")
+states/Jump/position = Vector2(284, 255)
+states/Locomotion/node = SubResource("AnimationNodeBlendSpace2D_gdmsw")
+states/Locomotion/position = Vector2(284, 100)
+states/Start/position = Vector2(9, 94)
+transitions = ["Start", "Locomotion", SubResource("AnimationNodeStateMachineTransition_5jlgb"), "Locomotion", "Jump", SubResource("AnimationNodeStateMachineTransition_fqiq2"), "Jump", "Locomotion", SubResource("AnimationNodeStateMachineTransition_gdmsw")]
+graph_offset = Vector2(-469, 42)
+
+[node name="Character" unique_id=829989748 instance=ExtResource("1_0g4sx")]
+
+[node name="Mannequin" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(777715643) index="0" unique_id=184122940]
+surface_material_override/0 = SubResource("StandardMaterial3D_0g4sx")
+surface_material_override/1 = SubResource("StandardMaterial3D_fqiq2")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1291534108]
+tree_root = SubResource("AnimationNodeStateMachine_ycirl")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Locomotion/blend_position = Vector2(0, 0)

@@ -1,0 +1,336 @@
+[gd_scene format=3 uid="uid://bn4e0mg67la8u"]
+
+[ext_resource type="Script" uid="uid://gfdwu5f6fm0t" path="res://Police Slop/shared/scripts/ui_connection.gd" id="1_oc8vg"]
+[ext_resource type="PackedScene" uid="uid://bvjpl31ok2psf" path="res://Police Slop/shared/scenes/ui_logo.tscn" id="2_hd48p"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="3_1kd66"]
+[ext_resource type="Script" uid="uid://51nne7e2abth" path="res://Police Slop/shared/scripts/ui_button.gd" id="4_0u31i"]
+[ext_resource type="PackedScene" uid="uid://ct3ktati3xg6x" path="res://Police Slop/shared/scenes/ui_audio_button.tscn" id="4_oc8vg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hd48p"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kd66"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.41960785, 0.41960785, 0.41960785, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oc8vg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.43137255, 0.043137256, 0.7490196, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j6b8e"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.35686275, 0.02745098, 0.62352943, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0u31i"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5294118, 0.101960786, 0.8784314, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s46b3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42, 0.42, 0.42, 0.8235294)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ik6no"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7490196, 0.3529412, 0.047058824, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fefl7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.62352943, 0.28627452, 0.02745098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vbo4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.8784314, 0.4392157, 0.101960786, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2r8h7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2627451, 0.2627451, 0.2627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vko2"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[node name="UIConnection" type="Control" unique_id=762947353 node_paths=PackedStringArray("menu")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_oc8vg")
+menu = NodePath("Menu")
+main_menu_scene_path = "uid://dhxpdjjwy44iv"
+
+[node name="Menu" type="Control" parent="." unique_id=240262973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" parent="Menu" unique_id=310626229 instance=ExtResource("2_hd48p")]
+layout_mode = 1
+
+[node name="Panel" type="Panel" parent="Menu" unique_id=1574855107]
+clip_children = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 200.0
+offset_bottom = 407.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_hd48p")
+
+[node name="Header" type="ColorRect" parent="Menu/Panel" unique_id=1215294442]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 90.0
+grow_horizontal = 2
+color = Color(0.43137255, 0.043137256, 0.7490196, 1)
+
+[node name="Label" type="Label" parent="Menu/Panel/Header" unique_id=1648217404]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.5
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 35
+text = "PLATFORMER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/Panel" unique_id=198624219]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 105
+theme_override_constants/margin_right = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/Panel/MarginContainer" unique_id=147429035]
+layout_mode = 2
+
+[node name="NicknameLabel" type="Label" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=369329313]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.41960785, 0.41960785, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 22
+text = "Nickname"
+vertical_alignment = 2
+
+[node name="NicknameInput" type="LineEdit" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1116148283]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12225223, 0.12225225, 0.1222522, 1)
+theme_override_colors/font_placeholder_color = Color(0.42, 0.42, 0.42, 0.6156863)
+theme_override_colors/caret_color = Color(0.2520276, 0.25202766, 0.25202757, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_1kd66")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_1kd66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1kd66")
+placeholder_text = "Enter nickname..."
+
+[node name="RoomLabel" type="Label" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1929503333]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.41960785, 0.41960785, 0.41960785, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 22
+text = "Room Name"
+vertical_alignment = 2
+
+[node name="RoomInput" type="LineEdit" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=2054765146]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+theme_override_colors/font_placeholder_color = Color(0.42, 0.42, 0.42, 0.6156863)
+theme_override_colors/caret_color = Color(0.2520276, 0.25202766, 0.25202757, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_1kd66")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_1kd66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1kd66")
+placeholder_text = "Can be left empty..."
+
+[node name="StatusArea" type="Control" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=630251585]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="Menu/Panel/MarginContainer/VBoxContainer/StatusArea" unique_id=1123490164]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 20
+text = "Room Name"
+vertical_alignment = 1
+
+[node name="ConnectButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=213586488]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_oc8vg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_j6b8e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0u31i")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_s46b3")
+text = "Start Game"
+script = ExtResource("4_0u31i")
+
+[node name="DisconnectButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=164542084]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_ik6no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fefl7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1vbo4")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_s46b3")
+text = "Disconnect"
+script = ExtResource("4_0u31i")
+
+[node name="MenuButton" type="Button" parent="Menu/Panel/MarginContainer/VBoxContainer" unique_id=1292324268]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_1kd66")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_2r8h7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2r8h7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1vko2")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_s46b3")
+text = "Back to Menu"
+script = ExtResource("4_0u31i")
+
+[node name="AudioButton" parent="Menu" unique_id=523064504 instance=ExtResource("4_oc8vg")]
+layout_mode = 1
+offset_left = -120.0
+offset_top = 50.0
+offset_right = -60.0
+offset_bottom = 110.0

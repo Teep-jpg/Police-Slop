@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://3nuh2iexd6ry"
+path="res://.godot/imported/footstep_concrete_run_13.wav-8c662a4b6789d76c4c020739c375bd61.sample"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_13.wav"
+dest_files=["res://.godot/imported/footstep_concrete_run_13.wav-8c662a4b6789d76c4c020739c375bd61.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bjoeq7phj2f0j"]
+
+[ext_resource type="Script" uid="uid://3l866vd6428r" path="res://Police Slop/1-third_person_character/scripts/player.gd" id="1_4oe5l"]
+[ext_resource type="PackedScene" uid="uid://pxih4kta76ei" path="res://Police Slop/1-third_person_character/scenes/character.tscn" id="1_w7cki"]
+[ext_resource type="PackedScene" uid="uid://d0yl0012cy8dl" path="res://Police Slop/3rdparty/photon/PhotonCap/photon_cap.tscn" id="3_reuap"]
+[ext_resource type="AudioStream" uid="uid://bjlhkd3wtaihh" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_10.wav" id="4_cnnrf"]
+[ext_resource type="AudioStream" uid="uid://dt2wv8ggt1bt2" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_11.wav" id="5_p7cew"]
+[ext_resource type="AudioStream" uid="uid://jmubd76c4qrq" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_12.wav" id="6_fx4y5"]
+[ext_resource type="AudioStream" uid="uid://3nuh2iexd6ry" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_13.wav" id="7_fer5m"]
+[ext_resource type="AudioStream" uid="uid://4ifv40ch4es6" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_14.wav" id="8_kbdln"]
+[ext_resource type="AudioStream" uid="uid://d33w3s2tx4fxt" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_15.wav" id="9_05dbp"]
+[ext_resource type="AudioStream" uid="uid://e14745r4o16b" path="res://Police Slop/3rdparty/gamemaster_audio/footstep_concrete_run_17.wav" id="10_vo874"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e3k8x"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_sr2jw"]
+radius = 0.1
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_bpsin"]
+property_count = 1
+properties/0/path = NodePath(".:net_is_grounded")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_p7cew"]
+random_pitch = 1.0028923
+random_volume_offset_db = 0.05
+streams_count = 7
+stream_0/stream = ExtResource("4_cnnrf")
+stream_1/stream = ExtResource("5_p7cew")
+stream_2/stream = ExtResource("6_fx4y5")
+stream_3/stream = ExtResource("7_fer5m")
+stream_4/stream = ExtResource("8_kbdln")
+stream_5/stream = ExtResource("9_05dbp")
+stream_6/stream = ExtResource("10_vo874")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_reuap"]
+random_pitch = 1.0028923
+random_volume_offset_db = 0.05
+streams_count = 3
+stream_0/stream = ExtResource("6_fx4y5")
+stream_1/stream = ExtResource("8_kbdln")
+stream_2/stream = ExtResource("7_fer5m")
+
+[node name="ThirdPersonPlayer" type="CharacterBody3D" unique_id=34742554 node_paths=PackedStringArray("camera", "camera_pivot")]
+floor_max_angle = 1.3089969
+script = ExtResource("1_4oe5l")
+move_speed = 4.2
+camera = NodePath("CameraPivot/SpringArmTarget/Camera")
+camera_pivot = NodePath("CameraPivot")
+look_sensitivity = 0.2
+
+[node name="Character" parent="." unique_id=1818212935 instance=ExtResource("1_w7cki")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="HeadAttachement" type="BoneAttachment3D" parent="Character/Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1818212935, 1155259989) index="1" unique_id=1229381509]
+transform = Transform3D(0.99760634, -0.06131466, -0.031968534, 0.051279597, 0.966152, -0.25282478, 0.04638827, 0.25058028, 0.96698385, -0.022746157, 1.5183401, 0.02737267)
+bone_name = "Head"
+bone_idx = 6
+
+[node name="PhotonCap" parent="Character/Armature/GeneralSkeleton/HeadAttachement" unique_id=486652104 instance=ExtResource("3_reuap")]
+transform = Transform3D(0.26, 1.1641532e-10, 0, 1.3969839e-09, 0.31683746, 0.044878267, -1.8626451e-09, -0.044878274, 0.3168374, 2.3465604e-05, 0.165357, 0.0013243258)
+
+[node name="AnimationTree" parent="Character" index="2" unique_id=1291534108]
+advance_expression_base_node = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1233373994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_e3k8x")
+
+[node name="CameraPivot" type="SpringArm3D" parent="." unique_id=845905556]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.96592575, 0.258819, 0, -0.258819, 0.96592575, 0, 1.4, 0)
+top_level = true
+shape = SubResource("SphereShape3D_sr2jw")
+spring_length = 3.0
+
+[node name="SpringArmTarget" type="Node3D" parent="CameraPivot" unique_id=2062410098]
+transform = Transform3D(1, -1.7763568e-15, 7.1054274e-15, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 3)
+
+[node name="Camera" type="Camera3D" parent="CameraPivot/SpringArmTarget" unique_id=2119914259]
+transform = Transform3D(1, 1.7763566e-15, -7.105426e-15, 0, 0.99999994, 1.4901161e-08, 0, 0, 0.9999999, 0.3, 0, 0)
+fov = 40.0
+
+[node name="GroundRay" type="RayCast3D" parent="." unique_id=359463978]
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=2087867049]
+owner_mode = 1
+replication_config = SubResource("FusionReplicationConfig_bpsin")
+root_replication_mode = 1
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="Sounds" type="Node3D" parent="." unique_id=570978880]
+
+[node name="FootstepSound" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1274897893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13554849)
+stream = SubResource("AudioStreamRandomizer_p7cew")
+max_distance = 20.0
+panning_strength = 2.0
+bus = &"SoundEffects"
+attenuation_filter_cutoff_hz = 10000.0
+
+[node name="LandingSound" type="AudioStreamPlayer3D" parent="Sounds" unique_id=667524503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.13554849)
+stream = SubResource("AudioStreamRandomizer_reuap")
+volume_db = -10.0
+max_distance = 20.0
+panning_strength = 2.0
+bus = &"SoundEffects"
+attenuation_filter_cutoff_hz = 10000.0
+
+[editable path="Character"]

@@ -1,0 +1,578 @@
+[gd_scene format=3 uid="uid://dxvvlck8lej3f"]
+
+[ext_resource type="Environment" uid="uid://d2ebdof7lplja" path="res://Police Slop/3-shooter/environment-shooter.tres" id="1_k77l8"]
+[ext_resource type="Script" uid="uid://cautj4bnfps0d" path="res://Police Slop/3-shooter/scripts/game.gd" id="1_rjcra"]
+[ext_resource type="PackedScene" uid="uid://r7rt7pth4u7o" path="res://Police Slop/3-shooter/scenes/wall_low.tscn" id="2_ii74n"]
+[ext_resource type="PackedScene" uid="uid://dpm3l05d7fu35" path="res://Police Slop/3-shooter/scenes/platform.tscn" id="3_wdwyt"]
+[ext_resource type="PackedScene" uid="uid://c71evdjblk5wp" path="res://Police Slop/3-shooter/scenes/wall_high.tscn" id="4_tsmwq"]
+[ext_resource type="PackedScene" uid="uid://bvx5cvigosg0s" path="res://Police Slop/3-shooter/scenes/platform_large_grass.tscn" id="5_vy5bj"]
+[ext_resource type="Texture2D" uid="uid://csg4088viejxp" path="res://Police Slop/3rdparty/photon/Crosshair.png" id="6_5uowt"]
+[ext_resource type="Texture2D" uid="uid://cd7oyc56ehkx1" path="res://Police Slop/3rdparty/kenney_platformer/sprites/coin.png" id="6_moh6j"]
+[ext_resource type="PackedScene" uid="uid://oqfhfp1a80qd" path="res://Police Slop/3-shooter/scenes/cloud.tscn" id="6_trvi8"]
+[ext_resource type="PackedScene" uid="uid://bl6bvqkyd6ska" path="res://Police Slop/shared/scenes/ui_tooltip.tscn" id="6_vsfjw"]
+[ext_resource type="Texture2D" uid="uid://5l54ii6ji6p0" path="res://Police Slop/3rdparty/photon/HeartIcon.png" id="6_whvjx"]
+[ext_resource type="PackedScene" uid="uid://bn3y2ueoeq3u0" path="res://Police Slop/3-shooter/scenes/player.tscn" id="7_trvi8"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="7_whvjx"]
+[ext_resource type="Script" uid="uid://de25d4vrcd8d6" path="res://Police Slop/3-shooter/scripts/chicken_manager.gd" id="8_rjcra"]
+[ext_resource type="PackedScene" uid="uid://cmh2u6x0kr7vd" path="res://Police Slop/3-shooter/scenes/chicken.tscn" id="9_vsfjw"]
+[ext_resource type="PackedScene" uid="uid://bn4e0mg67la8u" path="res://Police Slop/shared/scenes/ui_connection.tscn" id="10_umgwm"]
+[ext_resource type="Script" uid="uid://dokx1lj4m4c5e" path="res://Police Slop/3-shooter/scripts/ui_shooter.gd" id="11_moh6j"]
+[ext_resource type="AudioStream" uid="uid://br1ov3ld0er6r" path="res://Police Slop/3rdparty/kenney_fps/sounds/enemy_destroy.ogg" id="11_nwlxc"]
+[ext_resource type="AudioStream" uid="uid://cgnbyrnxj12ed" path="res://Police Slop/3rdparty/kenney_fps/sounds/enemy_hurt.ogg" id="12_ae00t"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_nwlxc"]
+property_count = 2
+properties/0/path = NodePath(".:net_best_hunter_id")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/0/interpolate = 0
+properties/0/element_type = 0
+properties/0/element_class_name = ""
+properties/1/path = NodePath(".:net_is_finished")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/1/interpolate = 0
+properties/1/element_type = 0
+properties/1/element_class_name = ""
+
+[sub_resource type="LabelSettings" id="LabelSettings_5uowt"]
+font = ExtResource("7_whvjx")
+font_size = 60
+shadow_color = Color(0, 0, 0, 0.376471)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjcra"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7490196, 0.047058824, 0.07058824, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vsfjw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.62352943, 0.02745098, 0.047058824, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_umgwm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7490196, 0.047058824, 0.07058824, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[node name="Shooter" type="Node3D" unique_id=1176673032]
+
+[node name="Game" type="Node3D" parent="." unique_id=2079729282 node_paths=PackedStringArray("spawn_points_root")]
+script = ExtResource("1_rjcra")
+spawn_points_root = NodePath("SpawnPoints")
+
+[node name="ChickenManager" type="Node3D" parent="Game" unique_id=449720746]
+script = ExtResource("8_rjcra")
+spawn_height_min = -20.0
+speed_min = 1.5
+speed_max = 5.0
+direction_dispersion = 30.0
+
+[node name="ChickenSpawner" type="FusionSpawner" parent="Game/ChickenManager" unique_id=1451233960]
+spawn_path = NodePath("SpawnRoot")
+spawnable_scenes = Array[PackedScene]([ExtResource("9_vsfjw")])
+
+[node name="SpawnRoot" type="Node3D" parent="Game/ChickenManager/ChickenSpawner" unique_id=441575784]
+
+[node name="SpawnPoints" type="Node3D" parent="Game" unique_id=1999559944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Spawn1" type="Node3D" parent="Game/SpawnPoints" unique_id=925642030]
+transform = Transform3D(-0.9153816, 0, -0.4025869, 0, 1, 0, 0.4025869, 0, -0.9153816, -3.7835174, 1, -7.213408)
+
+[node name="Spawn2" type="Node3D" parent="Game/SpawnPoints" unique_id=1534923350]
+transform = Transform3D(-0.04668799, 0, 0.9989096, 0, 1, 0, -0.9989096, 0, -0.04668799, 13.662192, 3, -5.4577165)
+
+[node name="Spawn4" type="Node3D" parent="Game/SpawnPoints" unique_id=2042832398]
+transform = Transform3D(-0.81732595, 0, 0.5761756, 0, 1, 0, -0.5761756, 0, -0.81732595, 8.94117, 2.999999, -8.358791)
+
+[node name="Spawn5" type="Node3D" parent="Game/SpawnPoints" unique_id=1478544824]
+transform = Transform3D(-0.8709223, 0, 0.49142063, 0, 1, 0, -0.49142063, 0, -0.8709223, 3.3642316, 2.999999, -11.262476)
+
+[node name="Spawn3" type="Node3D" parent="Game/SpawnPoints" unique_id=881021525]
+transform = Transform3D(0.9511105, 0, 0.30885103, 0, 1, 0, -0.30885103, 0, 0.9511105, 5.897408, 1, 6.4572635)
+
+[node name="Spawn6" type="Node3D" parent="Game/SpawnPoints" unique_id=419530887]
+transform = Transform3D(0.8853206, 0, 0.4649811, 0, 1, 0, -0.4649811, 0, 0.8853206, 9.588527, 1, 3.3924756)
+
+[node name="Spawn7" type="Node3D" parent="Game/SpawnPoints" unique_id=1865714256]
+transform = Transform3D(-0.99872994, 0, 0.0503836, 0, 1, 0, -0.0503836, 0, -0.99872994, 0.00985235, 2.3841858e-07, 0.01622963)
+
+[node name="Spawn9" type="Node3D" parent="Game/SpawnPoints" unique_id=1592083773]
+transform = Transform3D(-0.8998395, 0, -0.43622094, 0, 1, 0, 0.43622094, 0, -0.8998395, -1.1592108, 1.0000005, -7.791817)
+
+[node name="Spawn10" type="Node3D" parent="Game/SpawnPoints" unique_id=2106672669]
+transform = Transform3D(0.06493309, 0, -0.9978895, 0, 1, 0, 0.9978895, 0, 0.06493309, -8.367751, 1.5, 6.660736)
+
+[node name="Spawn11" type="Node3D" parent="Game/SpawnPoints" unique_id=1459209267]
+transform = Transform3D(-0.1505532, 0, -0.98860186, 0, 1, 0, 0.98860186, 0, -0.1505532, -6.9222927, 1.5000005, 3.5486138)
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="Game" unique_id=38844119]
+owner_mode = 3
+replication_config = SubResource("FusionReplicationConfig_nwlxc")
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="PlayerSpawner" type="FusionSpawner" parent="Game" unique_id=1329361226]
+spawn_path = NodePath(".")
+spawnable_scenes = Array[PackedScene]([ExtResource("7_trvi8")])
+
+[node name="OverviewCamera" type="Camera3D" parent="Game" unique_id=1737280051]
+transform = Transform3D(1, 0, 0, 0, 0.83867, 0.54464, 0, -0.54464, 0.83867, 0, 15, 25)
+current = true
+fov = 60.0
+
+[node name="GameOverTimer" type="Timer" parent="Game" unique_id=306618511]
+wait_time = 3.0
+one_shot = true
+
+[node name="UIShooter" type="Control" parent="." unique_id=741350702 node_paths=PackedStringArray("score_label", "best_hunter_label", "win_label", "health_group", "hit_indicator", "alive_group", "death_group", "hit_sound", "death_sound")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("11_moh6j")
+score_label = NodePath("ScorePanel/ScoreLabel")
+best_hunter_label = NodePath("AliveGroup/MarginContainer/BestHunterLabel")
+win_label = NodePath("WinLabel")
+health_group = NodePath("AliveGroup/BottomContainer/HealthGroup")
+hit_indicator = NodePath("HitIndicator")
+alive_group = NodePath("AliveGroup")
+death_group = NodePath("DeathGroup")
+hit_sound = NodePath("HitSound")
+death_sound = NodePath("DeathSound")
+
+[node name="HitIndicator" type="ColorRect" parent="UIShooter" unique_id=577011800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.43238574, 0.01172527, 0.01210291, 0.5137255)
+
+[node name="AliveGroup" type="Control" parent="UIShooter" unique_id=481296779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="CenterContainer" parent="UIShooter/AliveGroup" unique_id=1032572624]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairDot" type="TextureRect" parent="UIShooter/AliveGroup/Crosshair" unique_id=1692552152]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+texture = ExtResource("6_5uowt")
+
+[node name="BottomContainer" type="MarginContainer" parent="UIShooter/AliveGroup" unique_id=605849932]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -242.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HealthGroup" type="HBoxContainer" parent="UIShooter/AliveGroup/BottomContainer" unique_id=998395139]
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Heart1" type="TextureRect" parent="UIShooter/AliveGroup/BottomContainer/HealthGroup" unique_id=681936500]
+modulate = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_whvjx")
+expand_mode = 1
+
+[node name="Heart2" type="TextureRect" parent="UIShooter/AliveGroup/BottomContainer/HealthGroup" unique_id=1850424515]
+modulate = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_whvjx")
+expand_mode = 1
+
+[node name="Heart3" type="TextureRect" parent="UIShooter/AliveGroup/BottomContainer/HealthGroup" unique_id=1043497939]
+modulate = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = ExtResource("6_whvjx")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="UIShooter/AliveGroup" unique_id=1449474835]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 128.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 270
+theme_override_constants/margin_top = 38
+theme_override_constants/margin_right = 270
+
+[node name="BestHunterLabel" type="RichTextLabel" parent="UIShooter/AliveGroup/MarginContainer" unique_id=1666117747]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("7_whvjx")
+theme_override_font_sizes/normal_font_size = 60
+text = "Best hunter: Player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tooltip" parent="UIShooter" unique_id=85495529 instance=ExtResource("6_vsfjw")]
+layout_mode = 1
+offset_left = -204.5
+offset_right = 204.5
+
+[node name="Label" parent="UIShooter/Tooltip" index="0" unique_id=503471811]
+text = "[img=40x40]uid://dx0bs18cvob1w[/img] => 1 [img=26x26]uid://cd7oyc56ehkx1[/img]    Player => 5 [img=26x26]uid://cd7oyc56ehkx1[/img]    30 [img=26x26]uid://cd7oyc56ehkx1[/img] = Victory!"
+
+[node name="ScorePanel" type="Control" parent="UIShooter" unique_id=2041179164]
+anchors_preset = 0
+offset_right = 399.0
+offset_bottom = 180.0
+
+[node name="Icon" type="TextureRect" parent="UIShooter/ScorePanel" unique_id=1644945591]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 41.0
+offset_right = 445.99997
+offset_bottom = 440.99997
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_moh6j")
+
+[node name="x" type="Label" parent="UIShooter/ScorePanel" unique_id=867295155]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 48.0
+offset_right = 176.0
+offset_bottom = 118.0
+text = "×"
+label_settings = SubResource("LabelSettings_5uowt")
+
+[node name="ScoreLabel" type="Label" parent="UIShooter/ScorePanel" unique_id=213328808]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 48.0
+offset_right = 401.0
+offset_bottom = 118.0
+text = "0"
+label_settings = SubResource("LabelSettings_5uowt")
+
+[node name="DeathGroup" type="Control" parent="UIShooter" unique_id=453040088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DeathIndicator" type="ColorRect" parent="UIShooter/DeathGroup" unique_id=960897644]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.0017999983, 0.0017999983, 0.93333334)
+
+[node name="BestHunterLabel" type="RichTextLabel" parent="UIShooter/DeathGroup" unique_id=442949139]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0.39999998, 0.39999998, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("7_whvjx")
+theme_override_font_sizes/normal_font_size = 60
+text = "You are DEAD!
+Respawning..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinLabel" type="RichTextLabel" parent="UIShooter" unique_id=1594042041]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -213.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("7_whvjx")
+theme_override_font_sizes/normal_font_size = 60
+text = "Winner is Player3233!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="UIShooter" unique_id=184993823]
+stream = ExtResource("11_nwlxc")
+bus = &"SoundEffects"
+
+[node name="HitSound" type="AudioStreamPlayer" parent="UIShooter" unique_id=1015509101]
+stream = ExtResource("12_ae00t")
+bus = &"SoundEffects"
+
+[node name="UIConnection" parent="." unique_id=762947353 node_paths=PackedStringArray("hud") instance=ExtResource("10_umgwm")]
+game_mode = "Shooter"
+hud = NodePath("../UIShooter")
+
+[node name="LogoOverlayTexture" parent="UIConnection/Menu/Logo/LogoTexture" parent_id_path=PackedInt32Array(762947353, 310626229, 1557772548) index="0" unique_id=1108877101]
+modulate = Color(1, 0.38039216, 0.4, 1)
+
+[node name="Header" parent="UIConnection/Menu/Panel" parent_id_path=PackedInt32Array(762947353, 1574855107) index="0" unique_id=1215294442]
+color = Color(0.7490196, 0.043137256, 0.06666667, 1)
+
+[node name="Label" parent="UIConnection/Menu/Panel/Header" index="0" unique_id=1648217404]
+text = "SHOOTER"
+
+[node name="ConnectButton" parent="UIConnection/Menu/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(762947353, 147429035) index="5" unique_id=213586488]
+theme_override_styles/normal = SubResource("StyleBoxFlat_rjcra")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vsfjw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_umgwm")
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=529470734]
+environment = ExtResource("1_k77l8")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1871256661]
+transform = Transform3D(-0.422618, -0.694272, 0.582563, 0, 0.642788, 0.766044, -0.906308, 0.323744, -0.271654, 0, 0, 0)
+shadow_enabled = true
+shadow_opacity = 0.75
+
+[node name="World" type="Node3D" parent="." unique_id=62698026]
+
+[node name="Level" type="Node" parent="World" unique_id=1748836644]
+
+[node name="wall-low" parent="World/Level" unique_id=1331411824 instance=ExtResource("2_ii74n")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -1.7516108, 1.05, -5.2665033)
+
+[node name="wall-low3" parent="World/Level" unique_id=676185619 instance=ExtResource("2_ii74n")]
+transform = Transform3D(-0.92184967, 0, 0.38754764, 0, 1, 0, -0.38754764, 0, -0.92184967, 5.917026, 2.7000003, 3.9478)
+
+[node name="wall-low5" parent="World/Level" unique_id=849447455 instance=ExtResource("2_ii74n")]
+transform = Transform3D(-0.8604663, 0, -0.5095072, 0, 1, 0, 0.5095072, 0, -0.8604663, 10.3994665, 1, 4.913834)
+
+[node name="wall-low4" parent="World/Level" unique_id=1690830320 instance=ExtResource("2_ii74n")]
+transform = Transform3D(-0.6456708, 0, -0.76361585, 0, 1, 0, 0.76361585, 0, -0.6456708, 8.373315, 2.7000003, 3.1966093)
+
+[node name="platform" parent="World/Level" unique_id=1577014397 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9528166, 0, 5.779914)
+
+[node name="platform7" parent="World/Level" unique_id=888403551 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9528166, 0, 8.279914)
+
+[node name="platform2" parent="World/Level" unique_id=1962163043 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(0.8239284, 0, -0.5666939, 0, 1, 0, 0.5666939, 0, 0.8239284, -6.461774, 0.92144895, -2.837851)
+
+[node name="platform9" parent="World/Level" unique_id=30979067 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(0.8239284, 0, -0.5666939, 0, 1, 0, 0.5666939, 0, 0.8239284, -8.521595, 0.92144895, -4.2545857)
+
+[node name="platform3" parent="World/Level" unique_id=1588414703 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 3, -3.5)
+
+[node name="platform5" parent="World/Level" unique_id=271655650 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.225997, 2.368484, -0.82398796)
+
+[node name="platform4" parent="World/Level" unique_id=1667612161 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 7.094249, 1.2135463, -1.4305935)
+
+[node name="platform6" parent="World/Level" unique_id=739223775 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(0.9988184, 0, -0.04860571, 0, 1, 0, 0.04860571, 0, 0.9988184, 10.90254, 1.3160064, -0.41268757)
+
+[node name="platform8" parent="World/Level" unique_id=689096338 instance=ExtResource("3_wdwyt")]
+transform = Transform3D(0.9988184, 0, -0.04860571, 0, 1, 0, 0.04860571, 0, 0.9988184, 13.399586, 1.3160064, -0.29117328)
+
+[node name="wall-high" parent="World/Level" unique_id=1578391320 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.536973, 1.5, 1.9143591)
+
+[node name="wall-high4" parent="World/Level" unique_id=385265032 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(0.11833467, 0, -0.99297374, 0, 1, 0, 0.99297374, 0, 0.11833467, -4.939883, 1.5, 4.0388203)
+
+[node name="wall-high5" parent="World/Level" unique_id=267893769 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(0.9621133, 0, -0.27264962, 0, 1, 0, 0.27264962, 0, 0.9621133, -7.8653607, 1.5, 5.4145966)
+
+[node name="wall-high6" parent="World/Level" unique_id=1211345730 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-0.27264965, 0, -0.9621133, 0, 1, 0, 0.9621133, 0, -0.27264965, -5.7045593, 1.5000005, 8.13364)
+
+[node name="wall-high2" parent="World/Level" unique_id=545025321 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 10.085786, 3, -4.085786)
+
+[node name="wall-high3" parent="World/Level" unique_id=1114567041 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 12.56066, 3, -4.4393396)
+
+[node name="platform-large-grass" parent="World/Level" unique_id=510059275 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="wall-high" parent="World/Level/platform-large-grass" unique_id=395857407 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.5, 2)
+
+[node name="wall-high2" parent="World/Level/platform-large-grass" unique_id=529183254 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, -2)
+
+[node name="wall-high3" parent="World/Level/platform-large-grass" unique_id=780968965 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0.5, 1.5)
+
+[node name="wall-high4" parent="World/Level/platform-large-grass" unique_id=245902770 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0.5, -1.5)
+
+[node name="platform-large-grass2" parent="World/Level" unique_id=2138675056 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2, 0.5, -6)
+
+[node name="wall-high4" parent="World/Level/platform-large-grass2" unique_id=1868709928 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.4358673e-07, 0.5, -1.5425388)
+
+[node name="platform-large-grass3" parent="World/Level" unique_id=1910704433 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -6, 1, 2.5)
+
+[node name="wall-low3" parent="World/Level/platform-large-grass3" unique_id=106965703 instance=ExtResource("2_ii74n")]
+transform = Transform3D(-0.7390435, 0, 0.67365766, 0, 1, 0, -0.67365766, 0, -0.7390435, 0.41980365, 2.2000005, 0.07703994)
+
+[node name="platform-large-grass9" parent="World/Level" unique_id=932813821 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -7.294095, 1, 7.32963)
+
+[node name="platform-large-grass5" parent="World/Level" unique_id=712189155 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.866026, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866026, 12, 2.5, -5)
+
+[node name="wall-low4" parent="World/Level/platform-large-grass5" unique_id=1658791238 instance=ExtResource("2_ii74n")]
+transform = Transform3D(-0.64567083, 0, -0.76361585, 0, 1, 0, 0.76361585, 0, -0.64567083, -0.21066535, 2.2000003, 1.080755)
+
+[node name="platform-large-grass6" parent="World/Level" unique_id=1984119897 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.866026, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866026, 7.661111, 2.5, -7.505057)
+
+[node name="wall-high3" parent="World/Level/platform-large-grass6" unique_id=151513092 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0.5, -1.5)
+
+[node name="wall-high4" parent="World/Level/platform-large-grass6" unique_id=1803178407 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2, 0.5, 1.5756946)
+
+[node name="wall-low" parent="World/Level/platform-large-grass6" unique_id=1768562294 instance=ExtResource("2_ii74n")]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.50000006, 0.5, 2.0000002)
+
+[node name="platform-large-grass7" parent="World/Level" unique_id=1253797874 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.866026, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866026, 3.3204753, 2.5, -10.011122)
+
+[node name="wall-high2" parent="World/Level/platform-large-grass7" unique_id=887769552 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2)
+
+[node name="wall-high3" parent="World/Level/platform-large-grass7" unique_id=1718185181 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.5, -1)
+
+[node name="platform-large-grass4" parent="World/Level" unique_id=851780756 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 5, 0.5, 5.5)
+
+[node name="platform-large-grass8" parent="World/Level" unique_id=1733383342 instance=ExtResource("5_vy5bj")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 9.82963, 0.5, 4.205905)
+
+[node name="wall-high2" parent="World/Level/platform-large-grass8" unique_id=603460222 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+
+[node name="wall-high3" parent="World/Level/platform-large-grass8" unique_id=2127406077 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, -2)
+
+[node name="wall-high4" parent="World/Level/platform-large-grass8" unique_id=1984905444 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.5, -0.5)
+
+[node name="wall-high5" parent="World/Level/platform-large-grass8" unique_id=1734226986 instance=ExtResource("4_tsmwq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.730942, 0.5, 1.0518943)
+
+[node name="Decoration" type="Node" parent="World" unique_id=912926462]
+
+[node name="cube2" parent="World/Decoration" unique_id=1196119060 instance=ExtResource("6_trvi8")]
+transform = Transform3D(1.49603, 0.232188, 3.70243, 1.85892, 3.40786, -0.964843, -3.21035, 2.08149, 1.16666, -9.48509, 8.49799, 20.5554)
+
+[node name="cube9" parent="World/Decoration" unique_id=1301160745 instance=ExtResource("6_trvi8")]
+transform = Transform3D(1.49603, 1.85892, -3.21035, 0.232188, 3.40786, 2.08149, 3.70243, -0.964843, 1.16666, 25.5597, 6.35221, -12.1167)
+
+[node name="cube5" parent="World/Decoration" unique_id=975688358 instance=ExtResource("6_trvi8")]
+transform = Transform3D(3.0771, 1.12972, -2.29242, -0.0239142, 3.60054, 1.74228, 2.55556, -1.32658, 2.77656, 6.4111, 6.35221, -28.6551)
+
+[node name="cube3" parent="World/Decoration" unique_id=1682789681 instance=ExtResource("6_trvi8")]
+transform = Transform3D(2.12132, 0, 2.12132, 0, 3, 0, -2.12132, 0, 2.12132, -2.75413, 2.42683, 25.3984)
+
+[node name="cube10" parent="World/Decoration" unique_id=1276408458 instance=ExtResource("6_trvi8")]
+transform = Transform3D(0.776457, -2.89778, 2.66454e-15, 1.44889, 0.388229, -2.59808, 2.50955, 0.672432, 1.5, 27.5131, 12.0265, -5.37209)
+
+[node name="cube11" parent="World/Decoration" unique_id=1334962355 instance=ExtResource("6_trvi8")]
+transform = Transform3D(0.672432, 2.89778, -0.388229, -2.50955, 0.776457, 1.44889, 1.5, 0, 2.59808, -28.6125, 16.2998, -4.89238)
+
+[node name="cube12" parent="World/Decoration" unique_id=1661290171 instance=ExtResource("6_trvi8")]
+transform = Transform3D(0.672432, 2.89778, -0.388229, -2.50955, 0.776457, 1.44889, 1.5, 0, 2.59808, -25.14, 8.80719, -24.2564)
+
+[node name="cube6" parent="World/Decoration" unique_id=2127287384 instance=ExtResource("6_trvi8")]
+transform = Transform3D(-1.73205, 0.965926, 0.258819, -1, -1.67303, -0.448288, 0, -0.517638, 1.93185, 14.1295, 10.1139, 17.5347)
+
+[node name="cube7" parent="World/Decoration" unique_id=2079556690 instance=ExtResource("6_trvi8")]
+transform = Transform3D(1.41421, 0, -1.41421, 1, 1.41421, 1, 1, -1.41421, 1, -5.11081, 2.42683, -36.641)
+
+[node name="cube8" parent="World/Decoration" unique_id=290609799 instance=ExtResource("6_trvi8")]
+transform = Transform3D(1.73205, 0, 1, 0, 2, 0, -1, 0, 1.73205, -30.1261, 2.42683, -13.7339)
+
+[node name="cube4" parent="World/Decoration" unique_id=1128059590 instance=ExtResource("6_trvi8")]
+transform = Transform3D(1.12202, 1.39419, -2.40776, 1.53922, 1.85165, 1.78946, 2.31773, -1.90463, -0.0227883, -0.881504, 13.0297, -30.1859)
+
+[editable path="UIShooter/Tooltip"]
+[editable path="UIConnection"]
+[editable path="UIConnection/Menu/Logo"]

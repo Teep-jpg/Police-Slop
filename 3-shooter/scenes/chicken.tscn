@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cmh2u6x0kr7vd"]
+
+[ext_resource type="Script" uid="uid://byab4yy6fu1i0" path="res://Police Slop/3-shooter/scripts/chicken.gd" id="1_chicken"]
+[ext_resource type="Script" uid="uid://dyl7qpi64i8v7" path="res://Police Slop/3-shooter/scripts/health.gd" id="2_ip5gh"]
+[ext_resource type="PackedScene" uid="uid://dojl2bbfxmujm" path="res://Police Slop/2-platformer/scenes/vfx_explosion.tscn" id="2_p8pvp"]
+[ext_resource type="PackedScene" uid="uid://b8eycm1qa1och" path="res://Police Slop/3rdparty/ultimate_monsters/chicken_model.tscn" id="3_6lpb4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_col"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_chicken"]
+property_count = 4
+properties/0/path = NodePath(".:net_start_position")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/1/path = NodePath(".:net_speed")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/2/path = NodePath(".:net_max_travel_distance")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/3/path = NodePath("Health:net_health")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_feather"]
+transparency = 1
+albedo_color = Color(0.95, 0.95, 0.9, 0.8)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fly"]
+direction = Vector3(0, 0, 1)
+spread = 30.0
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, -2, 0)
+scale_min = 0.02
+scale_max = 0.06
+
+[sub_resource type="SphereMesh" id="SphereMesh_feather"]
+radius = 0.03
+height = 0.06
+
+[node name="Chicken" type="CharacterBody3D" unique_id=543689488 node_paths=PackedStringArray("visual_root") groups=["Chickens"]]
+script = ExtResource("1_chicken")
+visual_root = NodePath("Chicken")
+death_effect = ExtResource("2_p8pvp")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=244686325]
+shape = SubResource("SphereShape3D_col")
+
+[node name="Health" type="Node" parent="." unique_id=2094083280 node_paths=PackedStringArray("replicator")]
+script = ExtResource("2_ip5gh")
+initial_health = 1
+replicator = NodePath("../FusionReplicator")
+metadata/_custom_type_script = "uid://dyl7qpi64i8v7"
+
+[node name="FinishTimer" type="Timer" parent="Health" unique_id=443231619]
+wait_time = 2.0
+one_shot = true
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=997685898]
+owner_mode = 3
+replication_config = SubResource("FusionReplicationConfig_chicken")
+root_replication_mode = 1
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="FlyParticles" type="GPUParticles3D" parent="." unique_id=982085711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+material_override = SubResource("StandardMaterial3D_feather")
+cast_shadow = 0
+amount = 12
+lifetime = 0.8
+process_material = SubResource("ParticleProcessMaterial_fly")
+draw_pass_1 = SubResource("SphereMesh_feather")
+
+[node name="Chicken" parent="." unique_id=595369082 instance=ExtResource("3_6lpb4")]
+transform = Transform3D(-0.4, 0, -3.4969112e-08, 0, 0.4, 0, 3.4969112e-08, 0, -0.4, 0, -0.38415134, 0)

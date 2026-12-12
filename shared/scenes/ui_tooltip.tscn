@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bl6bvqkyd6ska"]
+
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="1_swhu6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyv5e"]
+content_margin_left = 40.0
+content_margin_top = 0.0
+content_margin_right = 40.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 5
+
+[node name="Tooltip" type="PanelContainer" unique_id=85495529]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -204.0
+offset_top = -110.0
+offset_right = 205.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_iyv5e")
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=503471811]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.3764706)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("1_swhu6")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "Collect 15[img=32x32]res://3rdparty/kenney_platformer/sprites/coin.png[/img] and run to flag!"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1

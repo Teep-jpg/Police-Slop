@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d0yl0012cy8dl"]
+
+[ext_resource type="PackedScene" uid="uid://bui68g7hgyrv1" path="res://Police Slop/3rdparty/photon/PhotonCap/PhotonCap.glb" id="1_fwkuq"]
+[ext_resource type="Material" uid="uid://1fdvhbyfxhjk" path="res://Police Slop/3rdparty/photon/PhotonCap/photon_cap_material.tres" id="2_wj5mo"]
+
+[node name="PhotonCap" unique_id=486652104 instance=ExtResource("1_fwkuq")]
+
+[node name="PhotonCap" parent="." index="0" unique_id=373809555]
+material_override = ExtResource("2_wj5mo")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dw2m5fxhfjykq"
+path="res://.godot/imported/jump.ogg-f53ffd8c469760f50396e7b0714c6092.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_platformer/sounds/jump.ogg"
+dest_files=["res://.godot/imported/jump.ogg-f53ffd8c469760f50396e7b0714c6092.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

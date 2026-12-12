@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cpft8w32wfotk"]
+
+[ext_resource type="Script" uid="uid://51nne7e2abth" path="res://Police Slop/shared/scripts/ui_button.gd" id="1_3a80k"]
+[ext_resource type="Texture2D" uid="uid://b5jbfcl6nfhn3" path="res://Police Slop/shared/graphics/PlatformerThumbnail.png" id="1_xx56j"]
+[ext_resource type="FontFile" uid="uid://d0cxd77jybrcn" path="res://Police Slop/3rdparty/kenney_platformer/fonts/lilita_one_regular.ttf" id="2_3a80k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3a80k"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.43137255, 0.047058824, 0.7490196, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w27h4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.35686275, 0.02745098, 0.62352943, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75gu0"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5294118, 0.101960786, 0.8784314, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mae5d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.29586655, 0.29586646, 0.29586667, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xx56j"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="MenuButton" type="Button" unique_id=1528065488]
+clip_children = 2
+clip_contents = true
+custom_minimum_size = Vector2(334, 260)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3a80k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w27h4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_75gu0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_mae5d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_xx56j")
+script = ExtResource("1_3a80k")
+
+[node name="ImageArea" type="Control" parent="." unique_id=1744676374]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -59.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="ImageArea" unique_id=243023539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xx56j")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="." unique_id=2141865324]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -59.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2_3a80k")
+theme_override_font_sizes/font_size = 24
+text = "PLATFORMER"
+horizontal_alignment = 1
+vertical_alignment = 1

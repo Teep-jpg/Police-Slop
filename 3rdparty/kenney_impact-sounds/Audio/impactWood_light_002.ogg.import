@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://e4k2n34bn6qc"
+path="res://.godot/imported/impactWood_light_002.ogg-2f101c9dfd58712b5a235d94fe26839d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_impact-sounds/Audio/impactWood_light_002.ogg"
+dest_files=["res://.godot/imported/impactWood_light_002.ogg-2f101c9dfd58712b5a235d94fe26839d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

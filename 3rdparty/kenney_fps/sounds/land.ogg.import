@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://jvjjg6n72s2p"
+path="res://.godot/imported/land.ogg-934a5d551a041977a128ee600149a11a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Police Slop/3rdparty/kenney_fps/sounds/land.ogg"
+dest_files=["res://.godot/imported/land.ogg-934a5d551a041977a128ee600149a11a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

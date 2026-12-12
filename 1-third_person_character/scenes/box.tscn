@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bx1ffpfuxs70d"]
+
+[ext_resource type="Material" uid="uid://b4veo6kvetgsv" path="res://Police Slop/shared/materials/prototype_orange.tres" id="1_6jqwr"]
+
+[node name="Box" type="CSGBox3D" unique_id=1517460933]
+material_override = ExtResource("1_6jqwr")
+use_collision = true

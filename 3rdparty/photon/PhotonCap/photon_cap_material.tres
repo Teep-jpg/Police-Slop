@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://1fdvhbyfxhjk"]
+
+[ext_resource type="Shader" uid="uid://84jwlxybrloc" path="res://Police Slop/3rdparty/photon/PhotonCap/photon_cap.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://csx7a5c6pygsd" path="res://Police Slop/3rdparty/photon/PhotonCap/Jeans_Albedo.jpg" id="2_albedo"]
+[ext_resource type="Texture2D" uid="uid://cp6kdkbouwtv6" path="res://Police Slop/3rdparty/photon/PhotonCap/Jeans_Nor.jpg" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://cf1jw38t7tt87" path="res://Police Slop/3rdparty/photon/PhotonCap/Jeans_Dis.jpg" id="4_smooth"]
+[ext_resource type="Texture2D" uid="uid://yqn4tdqsvtvw" path="res://Police Slop/3rdparty/photon/PhotonCap/Photon.png" id="5_logo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/color = Color(0.02, 0.416, 0.682, 1)
+shader_parameter/albedo_tex = ExtResource("2_albedo")
+shader_parameter/normal_tex = ExtResource("3_normal")
+shader_parameter/smoothness_tex = ExtResource("4_smooth")
+shader_parameter/smoothness_range = Vector2(0.1, 0.5)
+shader_parameter/texture_tiling = Vector2(2, 2)
+shader_parameter/texture_offset = Vector2(0, 0.05)
+shader_parameter/logo_tex = ExtResource("5_logo")
+shader_parameter/logo_color = Color(1, 1, 1, 1)
+shader_parameter/logo_normal_strength = 4.99999988824
+shader_parameter/logo_scale = Vector2(2, 2.13)
+shader_parameter/logo_offset = Vector2(0, 0.05)

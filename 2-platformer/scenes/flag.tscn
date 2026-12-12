@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c7ptvysnews7f"]
+
+[ext_resource type="PackedScene" uid="uid://dtjvjdjl8cs6e" path="res://Police Slop/3rdparty/kenney_platformer/models/flag.glb" id="1_8q6q1"]
+[ext_resource type="Script" uid="uid://b33rw6cx656qc" path="res://Police Slop/2-platformer/scripts/flag.gd" id="1_cuyp3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8q6q1"]
+size = Vector3(0.5, 1.315918, 0.5)
+
+[node name="Flag" type="Area3D" unique_id=987602911]
+script = ExtResource("1_cuyp3")
+
+[node name="flag" parent="." unique_id=2058690310 instance=ExtResource("1_8q6q1")]
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=1336400959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.657959, 0)
+shape = SubResource("BoxShape3D_8q6q1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

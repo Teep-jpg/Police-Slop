@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://co27r30jfiwxe"]
+
+[sub_resource type="StandardMaterial3D" id="SubResource_mat"]
+albedo_color = Color(1, 0.8, 0.2, 1)
+emission_enabled = true
+emission = Color(1, 0.7, 0.1, 1)
+emission_energy_multiplier = 3.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="SubResource_process"]
+direction = Vector3(0, 0, 1)
+spread = 60.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -5, 0)
+scale_min = 0.05
+scale_max = 0.12
+
+[sub_resource type="SphereMesh" id="SubResource_mesh"]
+radius = 0.05
+height = 0.1
+
+[node name="VFXImpact" type="GPUParticles3D" unique_id=707578736]
+material_override = SubResource("SubResource_mat")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("SubResource_process")
+draw_pass_1 = SubResource("SubResource_mesh")
+
+[node name="AutoFree" type="Timer" parent="." unique_id=1245708023]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="AutoFree" to="." method="queue_free"]

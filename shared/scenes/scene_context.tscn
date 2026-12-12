@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dk7e6yfc303gm"]
+
+[ext_resource type="Script" uid="uid://ddvqnu1gmch6j" path="res://Police Slop/shared/scripts/scene_context.gd" id="1_2sl3o"]
+[ext_resource type="AudioStream" uid="uid://pqcwd8vngge" path="res://Police Slop/3rdparty/freesound.org/677861__el_boss__ui-button-click.wav" id="3_kmhba"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_oqckx"]
+random_pitch = 1.0028923
+random_volume_offset_db = 0.1
+streams_count = 1
+stream_0/stream = ExtResource("3_kmhba")
+
+[node name="SceneContext" type="Node3D" unique_id=858988907 node_paths=PackedStringArray("game_camera", "click_sound")]
+script = ExtResource("1_2sl3o")
+game_camera = NodePath("")
+click_sound = NodePath("ClickSound")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1290064675]
+stream = SubResource("AudioStreamRandomizer_oqckx")

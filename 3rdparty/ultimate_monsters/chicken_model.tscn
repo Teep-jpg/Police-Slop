@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b8eycm1qa1och"]
+
+[ext_resource type="PackedScene" uid="uid://bu1nc2vdaw2w7" path="res://Police Slop/3rdparty/ultimate_monsters/Chicken.gltf" id="1_fb0ni"]
+
+[node name="Chicken" unique_id=76468414 instance=ExtResource("1_fb0ni")]
+
+[node name="Skeleton3D" parent="CharacterArmature" parent_id_path=PackedInt32Array(1158421650) index="0" unique_id=126831221]
+bones/1/position = Vector3(0, 0.48319352, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/2/rotation = Quaternion(0, 0, 0, 1)
+bones/3/rotation = Quaternion(4.5238165e-36, 3.5471487e-10, -0.0026400527, 0.9999966)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1293258364]
+autoplay = &"Dance"
